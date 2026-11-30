@@ -193,7 +193,7 @@ MENU = [
         ("Lamb Rogan Josh", "Slow-cooked Kashmiri lamb with fennel and cardamom", "Halal"),
         ("Dal Makhani", "Black lentils simmered overnight with cream", "Veg"),
         ("Sarson da Saag", "Mustard greens with makki di roti and white butter", "Veg")]),
-    ("rice", "Rice &amp; breads", "Made fresh on the day", "s-buffet-guests", [
+    ("rice", "Biryani, pulao &amp; breads", "Made fresh on the day", "s-buffet-guests", [
         ("Lamb Dum Biryani", "Saffron, fried onions and mint, sealed and slow-cooked", "Halal"),
         ("Vegetable Pulao", "Basmati with whole spices and garden vegetables", "Veg"),
         ("Butter Naan", "From the tandoor, brushed with butter", "Veg"),
@@ -648,7 +648,7 @@ MB_COURSES = [  # key, title, note, [(subgroup, diet, [dishes])]   — from the 
                                "Chicken Pakora", "Chicken Tikka Platter", "Chicken Kathi Kebab", "Chicken Tikka Jaipur"]),
         ("Lamb", "nonveg", ["Lamb Roast", "Lamb Pasanda", "Tandoori Lamb Chops", "Kashmiri Lamb Chops", "Ginger &amp; Black Pepper Lamb Chops", "Lamb Seekh Kebab",
                             "Achari Lamb Seekh Kebab", "Peri Peri Seekh Kebab", "Lamb Chapli Kebab", "Lamb Shish Kebab", "Lamb Shami Kebab", "Lamb Tikka",
-                            "Lamb Achari Tikka", "Lamb Samosa", "Stuffed Peppers with Lamb Mince &amp; Pilau Rice", "Lamb Mince Wraps", "Mixed Kebab Platter"]),
+                            "Lamb Achari Tikka", "Lamb Samosa", "Stuffed Peppers with Lamb Mince &amp; Pulao", "Lamb Mince Wraps", "Mixed Kebab Platter"]),
         ("Fish &amp; seafood", "nonveg", ["Amritsari Fish Masala", "Salmon Grill Masala", "Salmon Tikka", "Salmon Tandoori", "Salmon Tikki", "Salmon Pakora", "Fish Pakora",
                                          "Finger Fish Cutlet", "Tawa Fish Masala", "King Prawn Tandoori", "King Prawn Tikka", "King Prawn Achari Tikka",
                                          "King Prawn Shashlik", "King Prawn Tempura", "Garlic Chilli King Prawns"]),
@@ -674,9 +674,10 @@ MB_COURSES = [  # key, title, note, [(subgroup, diet, [dishes])]   — from the 
                                "Mushroom Palak", "Aloo Gobi", "Aloo Gobi Muttar", "Dum Aloo", "Jeera Aloo", "Aloo Tinda", "Aloo Bhindi", "Aloo Palak", "Aloo Methi",
                                "Aloo Chana Curry", "Palak Choley", "Tinda Choley", "Aloo Choley", "Kabuli Chana", "Aloo Rajmah", "Dal Makhani", "Chana Dal",
                                "Toor Dal / Dal Methi", "Gobi Manchurian", "Vegetable Manchurian", "Vegetable Chow Mein"])]),
-    ("rice", "Rice &amp; breads", "Made fresh on the day", [
-        ("Rice", "veg", ["Jeera Onion Pilau Rice", "Vegetable Pilau Rice", "Muttar Pilau Rice", "Chana Pilau Rice", "Aloo Pilau Rice", "Spinach Pilau Rice",
-                         "Tiranga Pilau Rice", "Fruit Pilau Rice"]),
+    ("rice", "Biryani, pulao &amp; breads", "Made fresh on the day", [
+        ("Biryani &amp; pulao", "nonveg", ["Chicken Biryani", "Lamb Biryani"]),
+        ("Biryani &amp; pulao", "veg", ["Vegetable Biryani", "Jeera Onion Pulao", "Vegetable Pulao", "Muttar Pulao", "Chana Pulao", "Aloo Pulao", "Spinach Pulao",
+                         "Tiranga Pulao", "Fruit Pulao"]),
         ("Breads", "veg", ["Tandoori Naan", "Garlic &amp; Coriander Naan", "Rogni Naan", "Peshwari Naan", "Kulcha Naan", "Onion Kulcha Naan", "Paneer Methi Naan",
                            "Tawa Roti", "Tandoori Roti", "Missi Roti", "Makki Roti", "Tawa Paratha", "Tandoori Paratha", "Aloo Paratha", "Aloo Methi Paratha",
                            "Mooli Paratha", "Dal Paratha", "Puri", "Bhatura"]),
@@ -719,17 +720,17 @@ MB_PHOTO = {"chaat": "s-panipuri", "starters": "px-tandoori", "mains": "s-butter
             "desserts": "px-jamun", "drinks": "s-mango-shots", "bar": "p-cocktails"}
 MB_COMBOS = [  # based on the client's set menus A, B, C and G
     ("The Classic", "Our most-loved Punjabi wedding menu", ["Aloo Papdi Chaat", "Chicken Tikka", "Lamb Seekh Kebab", "Cocktail Vegetable Samosa",
-     "Aloo Tikki / Sweet Potato &amp; Chana Masala", "Lamb Aloo", "Chicken Desi Style", "Okra Dopiaza", "Dal Makhani", "Jeera Onion Pilau Rice", "Tandoori Naan",
+     "Aloo Tikki / Sweet Potato &amp; Chana Masala", "Lamb Aloo", "Chicken Desi Style", "Okra Dopiaza", "Dal Makhani", "Jeera Onion Pulao", "Tandoori Naan",
      "Kulcha Naan", "Jeera Raita", "Kachumber Salad", "Rasmalai", "Exotic Fresh Fruit Platter", "Mango Lassi"]),
     ("Chaat &amp; Grill", "A chaat stall, then the grill", ["Pani Puri / Gol Gappe", "Aloo Papdi Chaat", "Fruit Chaat", "Chicken Tikka", "Chicken Reshmi Kebab",
-     "Lamb Seekh Kebab", "Lamb Chapli Kebab", "Lamb Shami Kebab", "Chilli Paneer", "Lamb Rogan Josh", "Punjabi Lamb Bhuna", "Palak Paneer", "Vegetable Pilau Rice",
+     "Lamb Seekh Kebab", "Lamb Chapli Kebab", "Lamb Shami Kebab", "Chilli Paneer", "Lamb Rogan Josh", "Punjabi Lamb Bhuna", "Palak Paneer", "Vegetable Pulao",
      "Tandoori Naan", "Dahi Pakori", "Plum Chutney", "Imli Chutney", "Rasmalai", "Individual Fruit Meringue Trifle", "Kingfisher"]),
     ("The Reception", "An elegant evening, from canapés to kulfi", ["King Prawn Tempura", "Aloo Vermicelli Balls", "Chicken Haryali Tikka", "Amritsari Fish Masala",
-     "Vegetable Pakora", "Paneer Chutney Pakora", "Lamb Kofta", "Indian Mixed Vegetable Masala", "Muttar Paneer", "Muttar Pilau Rice", "Tandoori Naan", "Rogni Naan",
+     "Vegetable Pakora", "Paneer Chutney Pakora", "Lamb Kofta", "Indian Mixed Vegetable Masala", "Muttar Paneer", "Muttar Pulao", "Tandoori Naan", "Rogni Naan",
      "Tawa Paratha", "Dahi Bhalle", "Rasmalai", "Kulfi: Mango, Malai, Pistachio", "Exotic Fresh Fruit Platter", "Dehu Brut Tradition NV Champagne", "Red Wine",
      "White Wine"]),
     ("Vegetarian Feast", "A fully vegetarian table", ["Fruit Chaat", "Vegetable Seekh Kebab", "Paneer Chutney Pakora", "Shahi Stuffed Mushroom",
-     "Aloo Tikki / Sweet Potato &amp; Chana Masala", "Baingan Bharta", "Paneer Tikka", "Aloo Gobi Muttar", "Dal Makhani", "Jeera Onion Pilau Rice", "Tandoori Naan",
+     "Aloo Tikki / Sweet Potato &amp; Chana Masala", "Baingan Bharta", "Paneer Tikka", "Aloo Gobi Muttar", "Dal Makhani", "Jeera Onion Pulao", "Tandoori Naan",
      "Tawa Paratha", "Missi Roti", "Boondi Raita", "Mixed Achari Pickle", "Fresh Mango Cup with Dairy Ice Cream", "Mango Lassi"]),
 ]
 

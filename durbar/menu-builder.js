@@ -97,17 +97,18 @@
 
   /* ---------- pairings ---------- */
   const PAIRS = [
-    [/Rogan Josh|Bhuna|Karahi|Korma|Qorma|Jalfrezi|Balti|Desi Style|Tikka Masala|Makhanwala|Makhni Masala|Pasanda|Achari$|Adraki|Dopiaza|Methi$|Black Pepper$/, ['Garlic &amp; Coriander Naan', 'Jeera Onion Pilau Rice', 'Cucumber &amp; Mint Raita']],
+    [/Rogan Josh|Bhuna|Karahi|Korma|Qorma|Jalfrezi|Balti|Desi Style|Tikka Masala|Makhanwala|Makhni Masala|Pasanda|Achari$|Adraki|Dopiaza|Methi$|Black Pepper$/, ['Garlic &amp; Coriander Naan', 'Jeera Onion Pulao', 'Cucumber &amp; Mint Raita']],
     [/Saag|Sarson/, ['Makki Roti', 'Mixed Achari Pickle', 'Original Lassi']],
     [/Chole|Choley|Kabuli Chana|Aloo Chana/, ['Bhatura', 'Kachumber Salad', 'Mango Pickle'.replace('Mango Pickle', 'Mixed Achari Pickle')]],
-    [/^Dal |Dal Makhani|Chana Dal|Toor Dal|Rajmah/, ['Jeera Onion Pilau Rice', 'Tandoori Roti', 'Boondi Raita']],
-    [/Paneer|Kofta|Malai Kofta|Mixed Vegetable|Bharta|Aloo Gobi|Bhindi|Okra|Tinda/, ['Tandoori Naan', 'Vegetable Pilau Rice', 'Mixed Raita']],
+    [/^Dal |Dal Makhani|Chana Dal|Toor Dal|Rajmah/, ['Jeera Onion Pulao', 'Tandoori Roti', 'Boondi Raita']],
+    [/Paneer|Kofta|Malai Kofta|Mixed Vegetable|Bharta|Aloo Gobi|Bhindi|Okra|Tinda/, ['Tandoori Naan', 'Vegetable Pulao', 'Mixed Raita']],
     [/Lamb|Keema/, ['Red Wine', 'Lachha Salad with Mint Dressing']],
     [/Tikka|Kebab|Tandoori|Seekh|Chops|Shashlik|Grill/, ['Fresh Mint &amp; Coriander Chutney', 'Lachha Salad with Mint Dressing', 'Kingfisher']],
     [/Chaat|Gol Gappe|Pani Puri|Bhel|Kachori|Papad/, ['Imli Chutney', 'Fresh Mint &amp; Coriander Chutney', 'Mango Lassi']],
     [/Fish|Prawn|Salmon/, ['Mint Raita', 'White Wine', 'Garlic &amp; Coriander Naan']],
     [/Pakora|Samosa|Bhaji|Spring Roll|Wedges/, ['Imli Chutney', 'Sweet Chilli Sauce', 'Masala Tea']],
-    [/Pilau|Rice/, ['Boondi Raita', 'Dal Makhani']],
+    [/Biryani/, ['Boondi Raita', 'Mixed Raita', 'Kachumber Salad']],
+    [/Pulao/, ['Boondi Raita', 'Dal Makhani']],
     [/Naan|Roti|Paratha|Bhatura|Puri/, ['Dal Makhani', 'Mixed Achari Pickle']],
     [/Gulab Jamun|Jalebi|Gajrela|Kala Jamun/, ['Kulfi: Mango, Malai, Pistachio', 'Masala Tea']],
     [/Rasmalai|Kheer|Firni|Rasgulla|Barfi|Zarda/, ['Fresh Jalebi', 'Exotic Fresh Fruit Platter', 'Punjabi Tea']],
