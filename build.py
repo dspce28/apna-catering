@@ -963,7 +963,7 @@ SERVICES = f'''{phero("Weddings &amp; events", "Every tradition, <em>beautifully
   </div>
 </section>
 
-<section class="sec paper">''' + ORN + '''
+<section class="sec paper">''' + ORN + f'''
   <div class="wrap">
     <div class="center"><p class="eyebrow" data-fade>Every occasion</p><h2 class="h2" data-fade>Every chapter <em>deserves a feast.</em></h2></div>
     <ul class="occ">

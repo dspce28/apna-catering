@@ -89,13 +89,55 @@
       <li data-fade><a href="contact.html" data-occasion="Corporate event"><b>v.</b><h3>Corporate events</h3><span>Client dinners and Diwali, Eid and Vaisakhi parties.</span></a></li>
     </ul>
   </div>
-</section>{"
+</section>
 
-" + planner() if THEME == "b" else ""}
+<section class="sec planner" id="planner">
+  <div class="wrap">
+    <div class="center"><p class="eyebrow" data-fade>Feast planner</p><h2 class="h2" data-fade>Plan your feast <em>in a minute.</em></h2><p class="lede" data-fade>Choose your ceremonies, guests and food. Your plan builds itself as you go.</p></div>
+    <form class="pl" onsubmit="return false" data-fade>
+      <div class="pl-controls">
+        <fieldset><legend>Your ceremonies</legend><div class="chips"><label><input type="checkbox" name="cer" value="roka"><span>Roka &amp; Chunni</span></label><label><input type="checkbox" name="cer" value="mehndi" checked><span>Mehndi &amp; Sangeet</span></label><label><input type="checkbox" name="cer" value="haldi"><span>Haldi / Jaggo</span></label><label><input type="checkbox" name="cer" value="wedding" checked><span>Anand Karaj / Pheras</span></label><label><input type="checkbox" name="cer" value="reception" checked><span>Reception</span></label></div></fieldset>
+        <fieldset><legend>Guests <output class="pl-guests">300</output></legend><input class="pl-range" type="range" name="guests" min="50" max="1000" step="25" value="300" aria-label="Number of guests"><div class="pl-scale"><span>50</span><span>500</span><span>1,000</span></div></fieldset>
+        <fieldset><legend>The food</legend><div class="chips"><label><input type="radio" name="diet" value="veg"><span>Vegetarian</span></label><label><input type="radio" name="diet" value="jain"><span>Jain</span></label><label><input type="radio" name="diet" value="nonveg" checked><span>Veg &amp; non-veg</span></label></div></fieldset>
+        <fieldset><legend>Service</legend><div class="chips"><label><input type="radio" name="style" value="buffet" checked><span>Buffet</span></label><label><input type="radio" name="style" value="plated"><span>Plated</span></label></div></fieldset>
+        <fieldset><legend>Live stations &amp; extras</legend><div class="chips"><label><input type="checkbox" name="ext" value="chaat" checked><span>Live chaat counter</span></label><label><input type="checkbox" name="ext" value="tandoor"><span>Live tandoor &amp; grill</span></label><label><input type="checkbox" name="ext" value="dessert"><span>Dessert &amp; mithai bar</span></label><label><input type="checkbox" name="ext" value="bar"><span>Mocktail bar</span></label></div></fieldset>
+      </div>
+      <div class="pl-out" aria-live="polite">
+        <p class="eyebrow">Your feast</p>
+        <ol class="pl-events"></ol>
+        <div class="pl-team"><div><b class="pl-staff">0</b><span>Waiting staff</span></div><div><b class="pl-chefs">0</b><span>Chefs</span></div><div><b class="pl-count">0</b><span>Plates served</span></div></div>
+        <p class="pl-note">Send us your plan and we’ll come back with a personal quote and invite you to a free tasting.</p>
+        <div class="ctas"><button type="button" class="btn pl-send">Send this plan <i>→</i></button><a href="contact.html" class="btn line">Full enquiry</a></div>
+      </div>
+    </form>
+  </div>
+</section>
 
-{GLASS}
+<section class="glass" aria-label="Indoor and outdoor catering">
+  <img class="glass-img on" data-kind="indoor" src="img/gw-buffet-2400.webp" alt="A banquet hall dressed with linen, crystal and flowers">
+  <img class="glass-img" data-kind="outdoor" src="img/gw-mandap-2400.webp" alt="An outdoor wedding mandap with flowers" loading="lazy">
+  <canvas aria-hidden="true"></canvas>
+  <div class="glass-copy">
+    <p class="eyebrow c">Indoors &amp; outdoors</p>
+    <h2 class="h2" data-kind-text="indoor">Step <em>inside.</em></h2>
+    <h2 class="h2" data-kind-text="outdoor" hidden>Under <em>open skies.</em></h2>
+    <p class="lede" data-kind-text="indoor">Banquet halls, hotels and Gurdwara halls across Scotland, dressed and served by our own team.</p>
+    <p class="lede" data-kind-text="outdoor" hidden>Marquees, gardens and country houses, with field kitchens, live grills and full service under canvas.</p>
+    <div class="glass-toggle" role="tablist" aria-label="Venue"><button role="tab" aria-selected="true" data-kind="indoor">Indoors</button><button role="tab" aria-selected="false" data-kind="outdoor">Outdoors</button></div>
+  </div>
+  <p class="glass-hint">✦ Brush the petals aside to look inside</p>
+  <i class="glass-cursor" aria-hidden="true"></i>
+</section>
 
-{cta(rose_pos="br")}
+<section class="sec cta sand">
+  
+  <div class="wrap center">
+    <p class="eyebrow" data-fade>It’s your day</p>
+    <h2 class="h2" data-fade>Let’s plan <em>your celebration.</em></h2>
+    <p class="lede" data-fade>Tell us your date, guests and traditions. We reply within one working day and invite you to a tasting.</p>
+    <div class="ctas" data-fade><a href="contact.html" class="btn">Check your date <i>→</i></a><a href="https://wa.me/447818478036" class="btn line" target="_blank" rel="noopener">WhatsApp us</a></div>
+  </div>
+</section>
 </main>
 <footer class="foot"><svg class="orn" viewBox="0 0 160 44" aria-hidden="true" focusable="false"><g fill="none" stroke="currentColor" stroke-width="1.5"><path d="M6 28H54M106 28H154"/><path d="M2 28l4-3 4 3-4 3zM150 28l4-3 4 3-4 3z" fill="currentColor"/><path d="M80 3c4 6 13 8 13 18v19H67V21c0-10 9-12 13-18z"/><path d="M80 11c3 4 8 6 8 12v13H72V23c0-6 5-8 8-12z"/><path d="M60 40h40"/></g><circle cx="80" cy="26" r="2.2" fill="currentColor"/></svg>
   <div class="wrap foot-grid">

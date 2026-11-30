@@ -7,7 +7,9 @@
   const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
   const view = $('.hall-view'), world = $('.hall-world'), cards = $$('.hall-card'), door = $('.hall-door'), end = $('.hall-end');
   const n = cards.length;
-  if (reduce) { sec.classList.add('flat'); }
+  // the polished build gives phones a light swipe carousel instead of the 3D corridor
+  const lite = document.body.classList.contains('polish') && matchMedia('(max-width: 700px)').matches;
+  if (reduce || lite) { sec.classList.add('flat'); if (lite) sec.classList.add('swipe'); }
 
   /* ---------- the corridor, sized to the screen ---------- */
   let G = {};
@@ -65,7 +67,7 @@
     if (Math.abs(target - cur) > 0.0004 || Math.abs(mx - pmx) > 0.002 || Math.abs(my - pmy) > 0.002) raf = requestAnimationFrame(frame);
   };
   const kick = () => { if (!raf) raf = requestAnimationFrame(frame); };
-  if (!reduce) {
+  if (!reduce && !lite) {
     layout(); target = cur = progress(); frame();
     addEventListener('scroll', () => { if (!active) return; target = progress(); kick(); }, { passive: true });
     addEventListener('resize', () => { layout(); kick(); });

@@ -11,7 +11,7 @@
   const courses = groups.map((g) => g.dataset.course), titles = groups.map((g, i) => tabs[i].querySelector('span').textContent);
   const byName = new Map(dishes.map((d) => [d.dataset.name, d]));
   const text = (html) => { const t = document.createElement('span'); t.innerHTML = html; return t.textContent; };
-  const store = { get() { try { return JSON.parse(sessionStorage.getItem('apna-menu2')) || {}; } catch (e) { return {}; } }, set(v) { try { sessionStorage.setItem('apna-menu2', JSON.stringify(v)); } catch (e) { /* private */ } } };
+  const store = { get() { try { return JSON.parse(localStorage.getItem('apna-menu2')) || {}; } catch (e) { return {}; } }, set(v) { try { localStorage.setItem('apna-menu2', JSON.stringify(v)); } catch (e) { /* private */ } } };
   let cur = 0, specials = [];
 
   /* ---------- the book: page P (cover 0, courses 1..n) is shown by flipping ceil(P/2) leaves ---------- */
@@ -205,6 +205,16 @@
     window.open('https://wa.me/447818478036?text=' + encodeURIComponent(msgText), '_blank');
   });
   $('.mb-print').addEventListener('click', () => window.print());
+  // email the menu to yourself (opens your email app with the menu written in)
+  const emailBtn = $('.mb-email');
+  if (emailBtn) emailBtn.addEventListener('click', () => {
+    const rows = courses.map((c, i) => [titles[i], $$('li', flat(c)).map((l) => l.textContent)]).filter(([, n]) => n.length);
+    if (!rows.length) { msg.textContent = 'Choose a few dishes first.'; return; }
+    const who = [$('.mbn1').value.trim(), $('.mbn2').value.trim()].filter(Boolean).join(' & ');
+    const body = ['My wedding menu' + (who ? ` for ${who}` : '') + ', created on the Apna Catering website:', '', ...rows.flatMap(([t, n]) => [t.toUpperCase(), ...n.map((x) => '• ' + x), '']),
+      'Open it again any time on this device: ' + location.href, '', 'Apna Catering · 07818 478036 · hello@apnacatering.co.uk'].join('\n');
+    location.href = 'mailto:?subject=' + encodeURIComponent('My Apna Catering wedding menu') + '&body=' + encodeURIComponent(body);
+  });
   $('.mb-clear').addEventListener('click', () => {
     dishes.filter((d) => d.getAttribute('aria-pressed') === 'true').forEach((d) => toggle(d, { quiet: true }));
     specials.forEach((s) => dropLine(s.c, s.n)); specials = []; $$('.mb-combo').forEach((x) => x.classList.remove('used'));
