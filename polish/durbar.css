@@ -662,3 +662,8 @@ body{background-color:rgb(var(--bg-rgb))}
 .glass{-webkit-mask-image:linear-gradient(to bottom,transparent 0,#000 var(--feather),#000 calc(100% - 170px),transparent calc(100% - 34px));
                mask-image:linear-gradient(to bottom,transparent 0,#000 var(--feather),#000 calc(100% - 170px),transparent calc(100% - 34px))}
 .glass .glass-hint{bottom:150px}
+/* ivory edge: one broad, shallow arch with a gold hairline (replaces the small scallops) */
+.sec.paper{--arch-h:clamp(22px,3.2vw,46px);--scallop:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1000 40' preserveAspectRatio='none'%3E%3Cpath d='M0 40 Q500 0 1000 40Z' fill='%23f4e8d0'/%3E%3Cpath d='M0 40 Q500 0 1000 40' fill='none' stroke='%23c4954a' stroke-width='1.4' vector-effect='non-scaling-stroke'/%3E%3C/svg%3E")}
+.sec.paper::before,.sec.paper::after{height:var(--arch-h);background:var(--scallop) 0 0/100% 100% no-repeat}
+.sec.paper::before{top:calc(var(--arch-h) * -1 + 1px)}
+.sec.paper::after{bottom:calc(var(--arch-h) * -1 + 1px)}
