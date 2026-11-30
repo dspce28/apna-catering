@@ -638,3 +638,17 @@ body:has(.hx.light) .nav,body:has(.phero.light) .nav{background:rgba(var(--bg-rg
 .tzb-pg.r b{font-family:var(--serif);font-weight:400;font-size:clamp(14px,1.6vw,22px);letter-spacing:.2em;text-transform:uppercase;color:#9a6b22;margin-bottom:6px}
 .tzb-pg.r i{font-family:var(--serif);font-style:normal;font-size:clamp(12px,1.3vw,17px)}
 .bk-btn.line{background:none;color:#e9cf94;box-shadow:inset 0 0 0 1px rgba(212,168,90,.6)}
+
+/* ===================== soft seams: where the background changes, each section dissolves into the wine page ===================== */
+:root{--feather:clamp(44px,6vw,96px)}
+.sec.paper,.sec.sand,.glass,.sec.sboard,.hgal{
+  -webkit-mask-image:linear-gradient(to bottom,transparent 0,#000 var(--feather),#000 calc(100% - var(--feather)),transparent 100%);
+          mask-image:linear-gradient(to bottom,transparent 0,#000 var(--feather),#000 calc(100% - var(--feather)),transparent 100%)}
+/* two light sections in a row stay joined: no dark band between them */
+.sec.paper:has(+ .sec.paper),.sec.sand:has(+ .sec.sand){-webkit-mask-image:linear-gradient(to bottom,transparent 0,#000 var(--feather));mask-image:linear-gradient(to bottom,transparent 0,#000 var(--feather))}
+.sec.paper+.sec.paper,.sec.sand+.sec.sand{-webkit-mask-image:linear-gradient(to bottom,#000 calc(100% - var(--feather)),transparent 100%);mask-image:linear-gradient(to bottom,#000 calc(100% - var(--feather)),transparent 100%)}
+.sec.paper:has(+ .sec.paper)+.sec.paper:has(+ .sec.paper){-webkit-mask-image:none;mask-image:none}
+/* the ornament sits below the soft edge so it stays crisp */
+.sec.paper>.orn{top:calc(var(--feather) * .78)}
+/* the page itself is the wine the sections dissolve into */
+body{background-color:rgb(var(--bg-rgb))}

@@ -102,6 +102,28 @@
   </div>
 </section>
 
+<section class="sec planner" id="planner">
+  <div class="wrap">
+    <div class="center"><p class="eyebrow" data-fade>Feast planner</p><h2 class="h2" data-fade>Plan your feast <em>in a minute.</em></h2><p class="lede" data-fade>Choose your ceremonies, guests and food. Your plan builds itself as you go.</p></div>
+    <form class="pl" onsubmit="return false" data-fade>
+      <div class="pl-controls">
+        <fieldset><legend>Your ceremonies</legend><div class="chips"><label><input type="checkbox" name="cer" value="roka"><span>Roka &amp; Chunni</span></label><label><input type="checkbox" name="cer" value="mehndi" checked><span>Mehndi &amp; Sangeet</span></label><label><input type="checkbox" name="cer" value="haldi"><span>Haldi / Jaggo</span></label><label><input type="checkbox" name="cer" value="wedding" checked><span>Anand Karaj / Pheras</span></label><label><input type="checkbox" name="cer" value="reception" checked><span>Reception</span></label></div></fieldset>
+        <fieldset><legend>Guests <output class="pl-guests">300</output></legend><input class="pl-range" type="range" name="guests" min="50" max="1000" step="25" value="300" aria-label="Number of guests"><div class="pl-scale"><span>50</span><span>500</span><span>1,000</span></div></fieldset>
+        <fieldset><legend>The food</legend><div class="chips"><label><input type="radio" name="diet" value="veg"><span>Vegetarian</span></label><label><input type="radio" name="diet" value="jain"><span>Jain</span></label><label><input type="radio" name="diet" value="nonveg" checked><span>Veg &amp; non-veg</span></label></div></fieldset>
+        <fieldset><legend>Service</legend><div class="chips"><label><input type="radio" name="style" value="buffet" checked><span>Buffet</span></label><label><input type="radio" name="style" value="plated"><span>Plated</span></label></div></fieldset>
+        <fieldset><legend>Live stations &amp; extras</legend><div class="chips"><label><input type="checkbox" name="ext" value="chaat" checked><span>Live chaat counter</span></label><label><input type="checkbox" name="ext" value="tandoor"><span>Live tandoor &amp; grill</span></label><label><input type="checkbox" name="ext" value="dessert"><span>Dessert &amp; mithai bar</span></label><label><input type="checkbox" name="ext" value="bar"><span>Mocktail bar</span></label></div></fieldset>
+      </div>
+      <div class="pl-out" aria-live="polite">
+        <p class="eyebrow">Your feast</p>
+        <ol class="pl-events"></ol>
+        <div class="pl-team"><div><b class="pl-staff">0</b><span>Waiting staff</span></div><div><b class="pl-chefs">0</b><span>Chefs</span></div><div><b class="pl-count">0</b><span>Plates served</span></div></div>
+        <p class="pl-note">Send us your plan and we’ll come back with a personal quote and invite you to a free tasting.</p>
+        <div class="ctas"><button type="button" class="btn pl-send">Send this plan <i>→</i></button><a href="contact.html" class="btn line">Full enquiry</a></div>
+      </div>
+    </form>
+  </div>
+</section>
+
 <section class="sec bk-sec" id="menu">
   <div class="wrap">
     <div class="center"><p class="eyebrow" data-fade>Our menu</p><h2 class="h2" data-fade>Turn the pages of <em>our wedding menu.</em></h2></div>
@@ -168,13 +190,15 @@
   <div class="wrap"><div class="quote" data-fade><p class="eyebrow c">Kind words</p><div class="quote-slide on"><blockquote>“Everyone we’ve talked to has raved about the food! Compliments also to your staff. They were all very kind and helpful.”</blockquote><cite>Varinderjeet &amp; Dilvar · Wedding</cite></div><div class="quote-slide"><blockquote>“Thank you for such a marvellous catering job. Our celebration was a huge success due to your efficiency and the care you took with the presentation.”</blockquote><cite>Archana &amp; Sanjeev · Wedding celebration</cite></div><div class="quote-slide"><blockquote>“Really enjoyed our food. It was delicious and the staff were all friendly. Recommend it!”</blockquote><cite>Sandeep Shergill · Private event</cite></div><div class="quote-dots"><button aria-label="Review 1"></button><button aria-label="Review 2"></button><button aria-label="Review 3"></button></div></div></div>
 </section>
 
-<section class="sec cta sand">
-  
+<section class="sec cd sand" id="countdown">
   <div class="wrap center">
-    <p class="eyebrow" data-fade>It’s your day</p>
-    <h2 class="h2" data-fade>Let’s plan <em>your celebration.</em></h2>
-    <p class="lede" data-fade>Tell us your date, guests and traditions. We reply within one working day and invite you to a tasting.</p>
-    <div class="ctas" data-fade><a href="contact.html" class="btn">Check your date <i>→</i></a><a href="https://wa.me/447818478036" class="btn line" target="_blank" rel="noopener">WhatsApp us</a></div>
+    <p class="eyebrow" data-fade>Your countdown</p>
+    <h2 class="h2" data-fade>When is <em>the big day?</em></h2>
+    <label class="cd-pick" data-fade><span>Wedding date</span><input type="date" class="cd-date" aria-label="Wedding date"></label>
+    <div class="cd-clock" aria-live="polite" hidden><div><b class="cd-d">0</b><span>Days</span></div><div><b class="cd-h">0</b><span>Hours</span></div><div><b class="cd-m">0</b><span>Minutes</span></div><div><b class="cd-s">0</b><span>Seconds</span></div></div>
+    <ol class="cd-steps" hidden></ol>
+    <p class="cd-note" hidden></p>
+    <div class="ctas" data-fade style="margin-top:34px"><a href="contact.html" class="btn">Check your date <i>→</i></a><a href="https://wa.me/447818478036" class="btn line" target="_blank" rel="noopener">WhatsApp us</a></div>
   </div>
 </section>
 </main>

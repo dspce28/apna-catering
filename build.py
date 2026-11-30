@@ -849,7 +849,7 @@ HOME = f'''{hero_b() if THEME == "b" else HERO_A}
   </div>
 </section>
 
-{stage()}{"\n\n" + planner() if THEME == "b" and not POLISH else ""}
+{stage()}{"\n\n" + planner() if THEME == "b" else ""}
 
 {menu_board()}{"\n\n" + thali_teaser() if THEME == "b" else ""}
 
@@ -861,7 +861,7 @@ HOME = f'''{hero_b() if THEME == "b" else HERO_A}
 
 {quotes()}
 
-{countdown() if THEME == "b" and not POLISH else cta()}'''
+{countdown() if THEME == "b" else cta()}'''
 
 ABOUT = f'''{phero("Our story", "Love for food, <em>since 1995.</em>", "A Glasgow family kitchen that has grown up with the city’s Asian community, one celebration at a time.", "p-tablesetting", "")}
 
@@ -975,8 +975,6 @@ SERVICES = f'''{phero("Weddings &amp; events", "Every tradition, <em>beautifully
     </ul>
   </div>
 </section>{"\n\n" + planner() if THEME == "b" else ""}
-
-{GLASS}
 
 {cta(rose_pos="br")}'''
 

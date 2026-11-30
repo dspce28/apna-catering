@@ -43,7 +43,7 @@
 .polish .mb-filter [data-f=nonveg]::before,.polish .mfilter [data-f=nonveg]::before{color:#a1281f}
 .polish .mb-filter [aria-pressed=true]::before{color:#9fe0a3}.polish .mb-filter [data-f=nonveg][aria-pressed=true]::before{color:#ffb3a8}
 /* ---------- one signature: the gold arch and line; the hero side words go ---------- */
-.polish .hx-side{display:none}
+
 /* ---------- phones ---------- */
 @media (max-width:900px){
   .polish .mb-tab,.polish .mb-dish,.polish .mbk-ctl button,.polish .mb-filter button,.polish .mbar a{min-height:44px}
