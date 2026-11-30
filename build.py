@@ -177,32 +177,42 @@ EVENTS = [
     ("p-toast", "Celebrations", "Every milestone", "Rokas, birthdays, anniversaries and office Diwali and Vaisakhi parties, from the same family kitchen.", "Plan your event", "Private party"),
 ]
 
-MENU = [
-    ("starters", "Chaat &amp; starters", "Served on arrival and at the mehndi", "px-chaat", [
-        ("Gol Gappe", "Crisp puri, spiced potato, tamarind and mint water", "Veg · Live"),
-        ("Papdi Chaat", "Yoghurt, chutneys, pomegranate and sev", "Veg"),
-        ("Punjabi Samosa", "Spiced potato and pea with mint chutney", "Veg"),
-        ("Amritsari Fish", "Gram-flour batter, ajwain and lemon", "Halal")]),
-    ("tandoor", "Live tandoor &amp; grill", "Cooked in front of your guests", "px-tandoori", [
-        ("Chicken Tikka", "Overnight yoghurt and Kashmiri chilli marinade", "Halal · Live"),
-        ("Paneer Tikka", "Charred peppers, onion and chaat masala", "Veg · Live"),
-        ("Seekh Kebab", "Minced lamb, ginger, green chilli and coriander", "Halal · Live"),
-        ("Haryali Tikka", "Mint, coriander and green chilli chicken", "Halal")]),
-    ("mains", "Curries &amp; mains", "The heart of the wedding feast", "s-butter-chicken", [
-        ("Butter Chicken", "Tandoori chicken in a silky tomato and butter sauce", "Halal"),
-        ("Lamb Rogan Josh", "Slow-cooked Kashmiri lamb with fennel and cardamom", "Halal"),
-        ("Dal Makhani", "Black lentils simmered overnight with cream", "Veg"),
-        ("Sarson da Saag", "Mustard greens with makki di roti and white butter", "Veg")]),
-    ("rice", "Biryani, pulao &amp; breads", "Made fresh on the day", "s-buffet-guests", [
-        ("Lamb Dum Biryani", "Saffron, fried onions and mint, sealed and slow-cooked", "Halal"),
-        ("Vegetable Pulao", "Basmati with whole spices and garden vegetables", "Veg"),
-        ("Butter Naan", "From the tandoor, brushed with butter", "Veg"),
-        ("Bhatura", "Puffed and golden, served with chole", "Veg")]),
+MENU = [  # highlights from the client's menu list, one spread per course
+    ("starters", "Chaat &amp; appetizers", "Served on arrival and at the chaat stall", "s-panipuri", [
+        ("Pani Puri / Gol Gappe", "Crisp puri, spiced potato, tamarind and mint water", ""),
+        ("Aloo Papdi Chaat", "Yoghurt, imli chutney, mint and pomegranate", ""),
+        ("Raj Kachori Chaat", "A giant crisp kachori, filled and dressed at the stall", ""),
+        ("Samosa Chaat", "Crushed samosa, chana masala, yoghurt and sev", "")]),
+    ("tandoor", "Starters &amp; canapés", "From the tandoor and the grill", "px-tandoori", [
+        ("Malai Chicken Tikka", "Cream, cheese and cardamom, gently charred", ""),
+        ("Lamb Seekh Kebab", "Minced lamb, ginger, green chilli and coriander", ""),
+        ("Amritsari Fish Masala", "Gram-flour batter, ajwain and lemon", ""),
+        ("Paneer Tikka", "Charred peppers, onion and chaat masala", "")]),
+    ("mains", "Main course", "The heart of the wedding feast", "s-butter-chicken", [
+        ("Lamb Rogan Josh", "Slow-cooked Kashmiri lamb with fennel and cardamom", ""),
+        ("Chicken Tikka Makhanwala", "Charred tikka in a silky tomato and butter sauce", ""),
+        ("Dal Makhani", "Black lentils simmered overnight with cream", ""),
+        ("Sarson ka Saag", "Mustard greens with white butter and makki roti", "")]),
+    ("rice", "Biryani, pulao &amp; breads", "Made fresh on the day", "p-biryanibowl", [
+        ("Lamb Biryani", "Layered with saffron, fried onions and mint", ""),
+        ("Jeera Onion Pulao", "Basmati with cumin and golden onions", ""),
+        ("Garlic &amp; Coriander Naan", "From the tandoor, brushed with butter", ""),
+        ("Bhatura", "Puffed and golden, for the chole", "")]),
     ("desserts", "Desserts &amp; mithai", "For the last dance and the doli", "px-jamun", [
-        ("Rasmalai", "Soft paneer dumplings in saffron milk", "Veg"),
-        ("Gulab Jamun", "Warm, in rose and cardamom syrup", "Veg"),
-        ("Fresh Jalebi", "Made live and served hot", "Veg · Live"),
-        ("Mithai Platter", "Kaju katli, barfi and ladoo with silver leaf", "Veg")]),
+        ("Rasmalai", "Soft paneer discs in saffron milk", ""),
+        ("Gulab Jamun with Ice Cream", "Warm, in rose and cardamom syrup", ""),
+        ("Fresh Jalebi", "Made live and served hot", ""),
+        ("Kulfi Selection", "Mango, malai and pistachio", "")]),
+    ("drinks", "Drinks &amp; the juice bar", "Lassi, fresh juices and more", "s-mango-shots", [
+        ("Mango Lassi", "Also strawberry or original", ""),
+        ("Fresh Juice Bar", "Orange, watermelon, pineapple, apple and carrot", ""),
+        ("Falooda", "Rose, vermicelli, basil seeds and ice cream", ""),
+        ("Masala Tea &amp; Coffee", "After dinner, with mint chocolates", "")]),
+    ("bar", "The bar", "Beers, spirits, wine and champagne", "p-cocktails", [
+        ("Kingfisher &amp; Cobra", "And a full range of beers and cider", ""),
+        ("Single Malts", "Glenmorangie, Laphroaig, Isle of Jura and more", ""),
+        ("Wine", "Red, white and rosé", ""),
+        ("Champagne", "Dehu Brut Tradition or Moët &amp; Chandon", "")]),
 ]
 
 
@@ -346,17 +356,21 @@ def quotes():
 
 
 # ---------------------------------------------------------------- Direction B only: tools and scroll stages
-DIET = {  # what each menu dish is, for the filters (Jain = can be made without onion, garlic or root vegetables)
-    "Gol Gappe": "veg live", "Papdi Chaat": "veg", "Punjabi Samosa": "veg", "Amritsari Fish": "nonveg",
-    "Chicken Tikka": "nonveg live", "Paneer Tikka": "veg jain live", "Seekh Kebab": "nonveg live", "Haryali Tikka": "nonveg",
-    "Butter Chicken": "nonveg", "Lamb Rogan Josh": "nonveg", "Dal Makhani": "veg jain", "Sarson da Saag": "veg",
-    "Lamb Dum Biryani": "nonveg", "Vegetable Pulao": "veg jain", "Butter Naan": "veg jain", "Bhatura": "veg jain",
-    "Rasmalai": "veg jain", "Gulab Jamun": "veg jain", "Fresh Jalebi": "veg jain live", "Mithai Platter": "veg jain",
+DIET = {  # what each menu dish is, for the labels (Jain = can be made without onion, garlic or root vegetables)
+    "Pani Puri / Gol Gappe": "veg live", "Aloo Papdi Chaat": "veg", "Raj Kachori Chaat": "veg live", "Samosa Chaat": "veg",
+    "Malai Chicken Tikka": "nonveg live", "Lamb Seekh Kebab": "nonveg live", "Amritsari Fish Masala": "nonveg", "Paneer Tikka": "veg jain live",
+    "Lamb Rogan Josh": "nonveg", "Chicken Tikka Makhanwala": "nonveg", "Dal Makhani": "veg jain", "Sarson ka Saag": "veg",
+    "Lamb Biryani": "nonveg", "Jeera Onion Pulao": "veg", "Garlic &amp; Coriander Naan": "veg", "Bhatura": "veg jain",
+    "Rasmalai": "veg jain", "Gulab Jamun with Ice Cream": "veg jain", "Fresh Jalebi": "veg jain live", "Kulfi Selection": "veg jain",
+    "Mango Lassi": "veg", "Fresh Juice Bar": "veg live", "Falooda": "veg", "Masala Tea &amp; Coffee": "veg",
+    "Kingfisher &amp; Cobra": "bar", "Single Malts": "bar", "Wine": "bar", "Champagne": "bar",
 }
 
 
 def diet_tag(d):
     s = DIET.get(d, "veg").split()
+    if "bar" in s:
+        return "Bar"
     t = "Non-veg" if "nonveg" in s else "Veg"
     if "jain" in s:
         t += " · Jain option"
@@ -446,10 +460,10 @@ def countdown():
 def booklet(cats=MENU):
     """A 3D menu booklet: a cover, one spread per course (photo left, dishes right), a back cover."""
     import json
-    roman = ["i.", "ii.", "iii.", "iv.", "v.", "vi."]
+    roman = ["i.", "ii.", "iii.", "iv.", "v.", "vi.", "vii.", "viii."]
     pages = ['<div class="pg cover"><div class="cv-frame"><img class="cv-logo" src="img/logo-256.png" srcset="img/logo-256.png 1x, img/logo-512.png 2x, img/logo-mark.png 3x" alt="" width="120" height="120">'
              '<p class="cv-kicker">Apna Catering · Est. 1995</p><h3>The Wedding<br><em>Menu</em></h3>'
-             '<p class="cv-sub">Glasgow · Sikh &amp; Hindu weddings</p><span class="cv-hint">Tap to open</span></div></div>']
+             '<p class="cv-sub">Glasgow · Chaat to the bar</p><span class="cv-hint">Tap to open</span></div></div>']
     for i, (key, name, sub, photo, dishes) in enumerate(cats):
         pages.append(f'<div class="pg photo"><div class="pg-arch"><img src="img/{photo}.webp" alt="" loading="lazy"></div>'
                      f'<p class="pg-no">{roman[i]}</p><h3>{name}</h3><p class="pg-sub">{sub}</p><span class="pg-num">{2 * i + 1}</span></div>')
@@ -459,7 +473,7 @@ def booklet(cats=MENU):
         pages.append(f'<div class="pg list"><p class="pg-kicker">{name}</p><ul>{rows}</ul><span class="pg-num">{2 * i + 2}</span></div>')
     pages.append('<div class="pg cover backc"><div class="cv-frame"><p class="cv-kicker">Reserve your date</p><h3>Taste it <em>first.</em></h3>'
                  '<p class="cv-sub">Every menu can be changed dish by dish, and made vegetarian, satvik, Jain or nut-free.</p>'
-                 '<a href="contact.html" class="bk-btn">Book a tasting →</a><p class="cv-sub">07818 478036</p></div></div>')
+                 '<a href="menu-builder.html" class="bk-btn">Create your menu →</a><a href="contact.html" class="bk-btn line">Book a tasting</a><p class="cv-sub">Over 300 dishes · 07818 478036</p></div></div>')
     n = len(pages) // 2
     leaves = "".join(f'<div class="leaf" style="z-index:{n - k}"><div class="page front">{pages[2 * k]}</div>'
                      f'<div class="page back">{pages[2 * k + 1]}</div></div>' for k in range(n))
