@@ -597,3 +597,32 @@ img[style*="background-image"]{background-size:cover;background-position:center;
 .pt.leave{clip-path:inset(0 0 100% 0);transition-duration:.65s}
 .pt.leave::before{opacity:0;transition-delay:0s}
 @media (prefers-reduced-motion:reduce){.pt{transition:opacity .25s;clip-path:none;opacity:0}.pt.cover{opacity:1}.pt.leave{opacity:0}}
+
+/* ===================== daylight: brighter Home hero and Contact (client feedback) ===================== */
+.hx.light .hx-media::after{background:radial-gradient(75% 65% at 50% 52%,rgba(252,246,234,.82),rgba(252,246,234,.55) 55%,rgba(250,240,222,.25));opacity:calc(1 - var(--p,0) * .9)}
+.hx.light .hx-copy .eyebrow{color:#8a5d1c}.hx.light .hx-copy .eyebrow::before,.hx.light .hx-copy .eyebrow::after{background:rgba(138,93,28,.6)}
+.hx.light .hx-copy .display{color:#3a0f19;text-shadow:0 1px 0 rgba(255,255,255,.4)}
+.hx.light .hx-copy .display em{color:#9a6b22}
+.hx.light .hx-copy .lede{color:#4a2a22}
+.hx.light .hx-copy .btn.line{color:#7a1626;box-shadow:inset 0 0 0 1px rgba(122,22,38,.45)}
+.hx.light .hx-side{color:#3a0f19}.hx.light .hx-side em{color:#9a6b22}
+.phero.light::before{background:linear-gradient(90deg,rgba(252,246,234,.94) 0%,rgba(252,246,234,.78) 42%,rgba(252,246,234,.1) 80%),linear-gradient(180deg,transparent 60%,#f6ecd8 100%)}
+.phero.light .crumbs,.phero.light .crumbs a{color:#8a5d1c}
+.phero.light .display{color:#3a0f19}.phero.light .display em{color:#9a6b22}
+.phero.light .lede{color:#4a2a22}
+@media (max-width:700px){.phero.light::before{background:linear-gradient(180deg,rgba(252,246,234,.86) 0%,rgba(252,246,234,.78) 55%,#f6ecd8 100%)}}
+/* contact details on ivory */
+.sec.paper .lines a{color:#3a0f19;border-color:rgba(58,15,25,.14)}.sec.paper .lines small{color:#8a5d1c}
+.sec.paper .form{box-shadow:0 0 0 1px rgba(154,107,34,.3),0 40px 70px -40px rgba(58,15,25,.45)}
+/* on bright pages the menu bar stays solid wine from the top, so its links stay readable */
+body:has(.hx.light) .nav,body:has(.phero.light) .nav{background:rgba(var(--bg-rgb),.94);box-shadow:0 1px 0 var(--line-gold)}
+/* the enquiry form on ivory: dark ink labels and inputs */
+.sec.paper{--maroon:#3a0f19;--maroon-2:#5a1a24}
+.sec.paper .form legend{color:#3a0f19}
+.sec.paper .field span{color:#8a5d1c}
+.sec.paper .field input,.sec.paper .field textarea,.sec.paper .field select{color:#3a0f19;color-scheme:light;border-color:rgba(58,15,25,.2)}
+.sec.paper .field input::placeholder,.sec.paper .field textarea::placeholder{color:rgba(58,15,25,.38)}
+.sec.paper .chips span{color:#3a0f19}
+.sec.paper .chips input:checked+span{background:#5a0f1f;color:#fbf3e4}
+.sec.paper .form-err{color:#9b1c2c}
+@media (max-width:700px){.phero.light::before{background:linear-gradient(180deg,rgba(252,246,234,.9) 0%,rgba(252,246,234,.88) 62%,#f6ecd8 100%)}}

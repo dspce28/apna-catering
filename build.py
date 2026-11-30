@@ -27,7 +27,7 @@ if THEME == "b":
 
 
 # Direction B swaps a few daylight photos for candlelit ones
-NIGHT = {"b-hall": "gw-buffet", "p-banquet": "gw-buffet", "p-henna": "gw-sikh", "b-mandap": "gw-mandap", "p-mandap": "gw-mandap"}
+NIGHT = {"p-banquet": "gw-buffet", "p-henna": "gw-sikh", "b-mandap": "gw-mandap"}  # the Home hero and Contact header stay in daylight (client feedback)
 
 
 ORN = ('<svg class="orn" viewBox="0 0 160 44" aria-hidden="true" focusable="false"><g fill="none" stroke="currentColor" stroke-width="1.5">'
@@ -371,7 +371,7 @@ FILTERS = '''<div class="mfilter" role="group" aria-label="Filter dishes">
 
 
 def hero_b():
-    return f'''<section class="hx" aria-label="Welcome">
+    return f'''<section class="hx light" aria-label="Welcome">
   <div class="hx-pin">
     <div class="hx-media">{img("b-hall", "100vw", "", lazy=False)}</div>
     <div class="hx-copy">
@@ -648,7 +648,7 @@ HERO_A = f'''<section class="hero">
 
 HOME = f'''{hero_b() if THEME == "b" else HERO_A}
 
-<section class="sec">
+<section class="sec paper">{ORN}
   {rose("tr")}
   <div class="wrap intro-grid">
     <div>
@@ -825,9 +825,9 @@ FAQ = [("How much should we budget per guest?", "It depends on the menu, the num
 OCCASIONS = ["Sikh wedding", "Hindu wedding", "Engagement / Roka", "Mehndi / Sangeet", "Reception", "Birthday", "Anniversary", "Corporate event", "Private party", "Muslim wedding"]
 OCC_LABEL = {"Muslim wedding": "Nikah / Walima"}
 
-CONTACT = f'''{phero("Contact", "Is your date <em>still available?</em>", "Wedding season dates go early. Share a few details and we’ll confirm availability and arrange a tasting.", "p-mandap", "")}
+CONTACT = f'''{phero("Contact", "Is your date <em>still available?</em>", "Wedding season dates go early. Share a few details and we’ll confirm availability and arrange a tasting.", "p-mandap", "").replace('<section class="phero">', '<section class="phero light">', 1)}
 
-<section class="sec">
+<section class="sec paper">{ORN}
   {rose("tr")}
   <div class="wrap contact-grid">
     <div>
