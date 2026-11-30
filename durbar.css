@@ -626,3 +626,14 @@ body:has(.hx.light) .nav,body:has(.phero.light) .nav{background:rgba(var(--bg-rg
 .sec.paper .chips input:checked+span{background:#5a0f1f;color:#fbf3e4}
 .sec.paper .form-err{color:#9b1c2c}
 @media (max-width:700px){.phero.light::before{background:linear-gradient(180deg,rgba(252,246,234,.9) 0%,rgba(252,246,234,.88) 62%,#f6ecd8 100%)}}
+
+/* ---- Home / Menus teaser: a small open menu book ---- */
+.tz-book{perspective:1600px}
+.tzb{display:grid;grid-template-columns:1fr 1fr;width:min(100%,560px);aspect-ratio:2/1.42;margin:0 auto;transform:rotateX(14deg) rotateZ(-2deg);transition:transform .9s cubic-bezier(.2,.75,.2,1);
+  box-shadow:0 40px 60px -30px rgba(0,0,0,.6)}
+.tz-book:hover .tzb{transform:rotateX(4deg) rotateZ(0)}
+.tzb-pg{position:relative;overflow:hidden;background:#fbf3e3 url(img/paper.webp) center/cover;border-radius:6px 2px 2px 6px}
+.tzb-pg img{width:100%;height:100%;object-fit:cover}
+.tzb-pg.r{border-radius:2px 6px 6px 2px;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:4px;padding:8%;color:#3a0f19;box-shadow:inset 14px 0 18px -14px rgba(80,50,20,.4)}
+.tzb-pg.r b{font-family:var(--serif);font-weight:400;font-size:clamp(14px,1.6vw,22px);letter-spacing:.2em;text-transform:uppercase;color:#9a6b22;margin-bottom:6px}
+.tzb-pg.r i{font-family:var(--serif);font-style:normal;font-size:clamp(12px,1.3vw,17px)}

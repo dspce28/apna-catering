@@ -22,7 +22,7 @@ FONTS = ("https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@
          + ("&family=Playfair+Display:ital,wght@0,400;0,500;1,400" if THEME == "b" else "")
          + "&family=Manrope:wght@400;500;600&display=swap")
 if THEME == "b":
-    PAGES.insert(4, ("thali-new.html", "Your Thali"))
+    PAGES.insert(4, ("menu-builder.html", "Create your menu"))
     PAGES.insert(5, ("gallery.html", "Gallery"))
 
 
@@ -550,14 +550,14 @@ def hall():
 
 
 def thali_teaser():
-    return '''<section class="sec tz" id="thali">
+    return f'''<section class="sec tz" id="create">
   <div class="wrap tz-grid">
-    <a class="tz-img" href="thali-new.html" aria-label="Design your thali"><img src="img/hd/thali-served.webp" alt="A royal brass thali served with curries, biryani, naan, samosas, tandoori chicken and sweets" width="1200" height="1094" loading="lazy"></a>
+    <a class="tz-img tz-book" href="menu-builder.html" aria-label="Create your menu"><span class="tzb"><span class="tzb-pg">{img("s-butter-chicken", "(max-width: 900px) 90vw, 40vw", "")}</span><span class="tzb-pg r"><b>Main course</b><i>Lamb Rogan Josh</i><i>Chicken Tikka Masala</i><i>Dal Makhani</i><i>Palak Paneer</i><i>Garlic &amp; Coriander Naan</i></span></span></a>
     <div>
-      <p class="eyebrow" data-fade>Design your thali</p>
-      <h2 class="h2" data-fade>Serve your own <em>maharaja thali.</em></h2>
-      <p class="lede" data-fade>Two brass thalis, one for starters and sweets, one for the main course. Pick as many dishes as you like, watch them served, save a picture and send it to us. We’ll build your wedding menu around it.</p>
-      <div class="ctas" data-fade><a class="btn" href="thali-new.html">Design your thali <i>→</i></a></div>
+      <p class="eyebrow" data-fade>Create your menu</p>
+      <h2 class="h2" data-fade>Your wedding menu, <em>course by course.</em></h2>
+      <p class="lede" data-fade>From the chaat counter to the bar, over 300 dishes from our kitchen. Start from a favourite combo or pick every dish yourself, and watch your menu book write itself. Send it to us for a personal quote.</p>
+      <div class="ctas" data-fade><a class="btn" href="menu-builder.html">Create your menu <i>→</i></a></div>
     </div>
   </div>
 </section>'''
@@ -708,12 +708,40 @@ MB_COURSES = [  # key, title, note, [(subgroup, diet, [dishes])]   — from the 
 ]
 
 
+MB_BAR = ("bar", "The bar", "Beers, spirits, wine and champagne, served by our bar team", [
+    ("Beer &amp; cider", "alcohol", ["Kingfisher", "Cobra", "Budweiser", "Miller", "Becks", "Stella Artois", "Peroni", "Tiger", "Carlsberg", "Fosters", "Sol",
+                                    "Holsten Pils", "Heineken", "Furstenberg", "Newcastle Brown Ale", "Magners Cider", "Smirnoff Ice", "Bacardi Breezer"]),
+    ("Spirits &amp; malts", "alcohol", ["Smirnoff Vodka", "Bacardi", "Gin", "Chivas Regal", "Johnnie Walker Black Label", "Jack Daniel's", "Bell's", "Amrut Indian Whisky",
+                                       "Suntory Japanese Whisky", "Auchentoshan Malt", "Glenmorangie Malt", "Isle of Jura Malt", "Bunnahabhain", "Ledaig",
+                                       "Deanston", "Tobermory", "Laphroaig", "Martell Cognac"]),
+    ("Wine &amp; champagne", "alcohol", ["Red Wine", "White Wine", "Rosé Wine", "Dehu Brut Tradition NV Champagne", "Moët &amp; Chandon Brut Impérial NV"])])
+MB_PHOTO = {"chaat": "s-panipuri", "starters": "px-tandoori", "mains": "s-butter-chicken", "rice": "s-buffet-guests", "sides": "s-chutneys",
+            "desserts": "px-jamun", "drinks": "s-mango-shots", "bar": "p-cocktails"}
+MB_COMBOS = [  # based on the client's set menus A, B, C and G
+    ("The Classic", "Our most-loved Punjabi wedding menu", ["Aloo Papdi Chaat", "Chicken Tikka", "Lamb Seekh Kebab", "Cocktail Vegetable Samosa",
+     "Aloo Tikki / Sweet Potato &amp; Chana Masala", "Lamb Aloo", "Chicken Desi Style", "Okra Dopiaza", "Dal Makhani", "Jeera Onion Pilau Rice", "Tandoori Naan",
+     "Kulcha Naan", "Jeera Raita", "Kachumber Salad", "Rasmalai", "Exotic Fresh Fruit Platter", "Mango Lassi"]),
+    ("Chaat &amp; Grill", "A chaat stall, then the grill", ["Pani Puri / Gol Gappe", "Aloo Papdi Chaat", "Fruit Chaat", "Chicken Tikka", "Chicken Reshmi Kebab",
+     "Lamb Seekh Kebab", "Lamb Chapli Kebab", "Lamb Shami Kebab", "Chilli Paneer", "Lamb Rogan Josh", "Punjabi Lamb Bhuna", "Palak Paneer", "Vegetable Pilau Rice",
+     "Tandoori Naan", "Dahi Pakori", "Plum Chutney", "Imli Chutney", "Rasmalai", "Individual Fruit Meringue Trifle", "Kingfisher"]),
+    ("The Reception", "An elegant evening, from canapés to kulfi", ["King Prawn Tempura", "Aloo Vermicelli Balls", "Chicken Haryali Tikka", "Amritsari Fish Masala",
+     "Vegetable Pakora", "Paneer Chutney Pakora", "Lamb Kofta", "Indian Mixed Vegetable Masala", "Muttar Paneer", "Muttar Pilau Rice", "Tandoori Naan", "Rogni Naan",
+     "Tawa Paratha", "Dahi Bhalle", "Rasmalai", "Kulfi: Mango, Malai, Pistachio", "Exotic Fresh Fruit Platter", "Dehu Brut Tradition NV Champagne", "Red Wine",
+     "White Wine"]),
+    ("Vegetarian Feast", "A fully vegetarian table", ["Fruit Chaat", "Vegetable Seekh Kebab", "Paneer Chutney Pakora", "Shahi Stuffed Mushroom",
+     "Aloo Tikki / Sweet Potato &amp; Chana Masala", "Baingan Bharta", "Paneer Tikka", "Aloo Gobi Muttar", "Dal Makhani", "Jeera Onion Pilau Rice", "Tandoori Naan",
+     "Tawa Paratha", "Missi Roti", "Boondi Raita", "Mixed Achari Pickle", "Fresh Mango Cup with Dairy Ice Cream", "Mango Lassi"]),
+]
+
+
 def menu_builder_page():
-    tabs = "".join(f'<button type="button" class="mb-tab" data-i="{i}"><b>{i + 1}</b><span>{t}</span></button>' for i, (k, t, n, d) in enumerate(MB_COURSES))
-    tabs += f'<button type="button" class="mb-tab" data-i="{len(MB_COURSES)}"><b>✓</b><span>Your menu</span></button>'
+    courses = MB_COURSES + [MB_BAR]
+    n = len(courses)
+    tabs = "".join(f'<button type="button" class="mb-tab" data-i="{i}"><b>{i + 1}</b><span>{t}</span></button>' for i, (k, t, nt, d) in enumerate(courses))
+    tabs += f'<button type="button" class="mb-tab" data-i="{n}"><b>✓</b><span>Your menu</span></button>'
+    heroes = "".join(f'<div class="mb-hero-img{" on" if i == 0 else ""}" data-i="{i}">{img(MB_PHOTO[k], "(max-width: 900px) 100vw, 50vw", "")}</div>' for i, (k, t, nt, d) in enumerate(courses))
     groups = ""
-    for i, (k, t, n, subs) in enumerate(MB_COURSES):
-        # dishes of the same subgroup (e.g. veg and non-veg breads) share one heading
+    for i, (k, t, nt, subs) in enumerate(courses):
         order, bysub = [], {}
         for sub, di, names in subs:
             if sub not in bysub:
@@ -723,46 +751,55 @@ def menu_builder_page():
         for sub in order:
             cards = "".join(
                 f'<button type="button" class="mb-dish" data-course="{k}" data-name="{nm}" data-diet="{di}" aria-pressed="false">'
-                f'<i class="mb-dot {"nv" if di == "nonveg" else "v"}" aria-hidden="true"></i><span class="mb-dn">{nm}</span><b class="mb-tick" aria-hidden="true">✓</b></button>'
+                f'<i class="mb-dot {"nv" if di == "nonveg" else "al" if di == "alcohol" else "v"}" aria-hidden="true"></i><span class="mb-dn">{nm}</span><b class="mb-tick" aria-hidden="true">✓</b></button>'
                 for nm, di in bysub[sub])
             blocks += (f'<h3 class="mb-sub">{sub}</h3>' if sub else "") + f'<div class="mb-dishes">{cards}</div>'
-        groups += f'<div class="mb-group" data-i="{i}"{"" if i == 0 else " hidden"}><p class="mb-note">{n}. Pick as many as you like.</p>{blocks}</div>'
-    courses = "".join(
-        f'<section class="mc-course" data-course="{k}"><h3>{t}</h3><ul></ul><p class="mc-empty">To be chosen</p></section>' for k, t, n, d in MB_COURSES)
+        special = (f'<form class="mb-special" data-course="{k}"><label><span>Not on our list?</span>'
+                   f'<input type="text" maxlength="60" placeholder="Request a special dish for {t.replace("&amp;", "&").lower()}"></label>'
+                   f'<button type="submit" class="btn line">Add request</button></form>')
+        groups += f'<div class="mb-group" data-i="{i}" data-course="{k}"{"" if i == 0 else " hidden"}><p class="mb-note">{nt}. Pick as many as you like.</p>{blocks}{special}</div>'
+    combos = "".join(f'<button type="button" class="mb-combo" data-dishes="{"|".join(ds)}"><b>{nm}</b><span>{sub}</span><i>{len(ds)} dishes</i></button>' for nm, sub, ds in MB_COMBOS)
+    # the menu book: cover, one page per course, back cover; each leaf holds two pages
+    pages = ['<div class="mbk-pg cover"><div class="mbk-frame"><img src="img/logo-256.png" srcset="img/logo-256.png 1x, img/logo-512.png 2x" alt="" width="90" height="90">'
+             '<p class="k">The wedding feast of</p><p class="names"><span class="bn1">Your names</span></p><p class="bd"></p><span class="hint">Your menu</span></div></div>']
+    for i, (k, t, nt, d) in enumerate(courses):
+        pages.append(f'<div class="mbk-pg course" data-course="{k}"><div class="mbk-photo" style="background-image:url(img/{MB_PHOTO[k]}.webp)"></div>'
+                     f'<p class="pn">{["i", "ii", "iii", "iv", "v", "vi", "vii", "viii", "ix"][i]}.</p><h3>{t}</h3><ul></ul><p class="empty">To be chosen</p></div>')
+    pages.append('<div class="mbk-pg back"><div class="mbk-frame"><img src="img/logo-256.png" alt="" width="70" height="70"><p class="k">Prepared with love by</p>'
+                 '<p class="names">Apna Catering</p><p class="bd">Glasgow · Since 1995</p></div></div>')
+    if len(pages) % 2: pages.append('<div class="mbk-pg blank"></div>')
+    nl = len(pages) // 2
+    leaves = "".join(f'<div class="mbk-leaf" style="z-index:{nl - j}"><div class="mbk-face front">{pages[2 * j]}</div><div class="mbk-face back">{pages[2 * j + 1]}</div></div>' for j in range(nl))
+    flat = "".join(f'<section class="mc-course" data-course="{k}"><h3>{t}</h3><ul></ul></section>' for k, t, nt, d in courses)
     return f'''<section class="mb" aria-label="Create your wedding menu">
   <div class="wrap mb-top">
     <p class="crumbs"><a href="index.html">Home</a> &nbsp;/&nbsp; Create your menu</p>
     <h1 class="display">Create your <em>wedding menu.</em></h1>
-    <p class="lede">From the chaat counter to the last gulab jamun, choose your dishes course by course and watch your menu card come together.</p>
+    <p class="lede">From the chaat counter to the bar, choose course by course and watch your menu book write itself. Start from one of our favourite combos, or build it dish by dish.</p>
+    <div class="mb-combos"><p class="eyebrow">Start from a combo</p><div>{combos}</div></div>
     <nav class="mb-tabs" aria-label="Courses">{tabs}</nav>
   </div>
   <div class="wrap mb-grid">
     <div class="mb-pick">
-      <div class="mb-head"><h2 class="mb-title">{MB_COURSES[0][1]}</h2>
-        <div class="mb-filter" role="group" aria-label="Diet"><button aria-pressed="true" data-f="all">All</button><button aria-pressed="false" data-f="veg">Veg</button><button aria-pressed="false" data-f="nonveg">Non-veg</button></div></div>
+      <div class="mb-hero" aria-hidden="true">{heroes}<div class="mb-hero-shade"></div><h2 class="mb-title">{courses[0][1]}</h2></div>
+      <div class="mb-head"><div class="mb-filter" role="group" aria-label="Diet"><button aria-pressed="true" data-f="all">All</button><button aria-pressed="false" data-f="veg">Veg</button><button aria-pressed="false" data-f="nonveg">Non-veg</button></div></div>
+      <div class="mb-pair" hidden aria-live="polite"><p><b>Pairs beautifully with</b> <span class="mb-pair-for"></span></p><div class="mb-pair-list"></div></div>
       {groups}
       <div class="mb-done" hidden>
-        <p class="mb-note">Your menu is ready. Add your names and date on the card, then send it to us for a personal quote and a free tasting.</p>
+        <p class="mb-note">Your menu is ready. Add your names and date, then send it to us for a personal quote and a free tasting.</p>
         <div class="mb-actions"><button type="button" class="btn mb-send">Send on WhatsApp <i>→</i></button><button type="button" class="btn line mb-print">Print or save as PDF</button><button type="button" class="btn line mb-clear">Start again</button></div>
       </div>
-      <div class="mb-nav"><button type="button" class="btn line mb-back" hidden>← Back</button><button type="button" class="btn mb-next">Next: {MB_COURSES[1][1]} <i>→</i></button></div>
+      <div class="mb-nav"><button type="button" class="btn line mb-back" hidden>← Back</button><button type="button" class="btn mb-next">Next: {courses[1][1]} <i>→</i></button></div>
       <p class="mb-msg" role="status"></p>
     </div>
-    <aside class="mb-card-wrap" aria-label="Your menu card">
-      <article class="mc">
-        <div class="mc-in">
-          <img class="mc-logo" src="img/logo-256.png" srcset="img/logo-256.png 1x, img/logo-512.png 2x" alt="" width="70" height="70">
-          <p class="mc-kicker">The wedding feast of</p>
-          <p class="mc-names"><span contenteditable="true" spellcheck="false" data-ph="Name" class="mc-n1"></span> <i>&amp;</i> <span contenteditable="true" spellcheck="false" data-ph="Name" class="mc-n2"></span></p>
-          <p class="mc-date"><input type="date" aria-label="Wedding date"></p>
-          <div class="mc-orn" aria-hidden="true"></div>
-          {courses}
-          <p class="mc-foot">Prepared with love by Apna Catering · Glasgow · Since 1995</p>
-        </div>
-      </article>
+    <aside class="mb-book-col" aria-label="Your menu book">
+      <div class="mb-names"><label><span>Your names</span><input class="mbn1" type="text" maxlength="24" placeholder="Name"></label><i>&amp;</i><label><span class="sr">Second name</span><input class="mbn2" type="text" maxlength="24" placeholder="Name"></label><label><span>Date</span><input class="mbd" type="date"></label></div>
+      <div class="mbk-wrap"><div class="mbk" data-state="closed">{leaves}</div></div>
+      <div class="mbk-ctl"><button type="button" class="mbk-prev" aria-label="Previous page">←</button><span class="mbk-count">0 dishes chosen</span><button type="button" class="mbk-next" aria-label="Next page">→</button></div>
       <button type="button" class="mb-peek btn" hidden>View your menu <b>0</b></button>
     </aside>
   </div>
+  <article class="mc" aria-hidden="true"><div class="mc-in"><img class="mc-logo" src="img/logo-256.png" alt="" width="70" height="70"><p class="mc-kicker">The wedding feast of</p><p class="mc-names"></p><p class="mc-date"></p>{flat}<p class="mc-foot">Prepared with love by Apna Catering · Glasgow · Since 1995</p></div></article>
 </section>
 <script src="menu-builder.js" defer></script>'''
 
@@ -1018,11 +1055,11 @@ SITE = {
 }
 
 if THEME == "b":
-    SITE["menu-builder.html"] = ("Create Your Wedding Menu — Apna Catering", "Choose your wedding menu course by course, from chaat to desserts, and send it to us for a quote.", menu_builder_page(), '<link rel="stylesheet" href="menu-builder.css">')
+    SITE["menu-builder.html"] = ("Create Your Menu — Apna Catering", "Choose your wedding menu course by course, from chaat to desserts, and send it to us for a quote.", menu_builder_page(), '<link rel="stylesheet" href="menu-builder.css">')
     SITE["gallery.html"] = ("Gallery — Apna Catering", "Walk through a candlelit hallway of the dishes and service we bring to weddings across Scotland.", hall(), '<link rel="stylesheet" href="hall.css">')
-    SITE["thali-new.html"] = ("Prepare Your Thali — Apna Catering", "Prepare your own wedding thalis: starters and live counters, main course, desserts.", thali_new_page(), '<link rel="stylesheet" href="thali-new.css">')
+    SITE["thali-new.html"] = ("Create Your Menu — Apna Catering", "Create your wedding menu.", '<section class="sec"><div class="wrap"><p class="lede">Taking you to <a href="menu-builder.html">Create your menu</a>…</p></div></section><script>location.replace("menu-builder.html")</script>', '<meta http-equiv="refresh" content="0; url=menu-builder.html">')
     # the old thali page now forwards to the new one, so links already shared keep working
-    SITE["thali.html"] = ("Design Your Thali — Apna Catering", "Prepare your own wedding thalis.", '<section class="sec"><div class="wrap"><p class="lede">Taking you to <a href="thali-new.html">Prepare your thali</a>…</p></div></section><script>location.replace("thali-new.html")</script>', '<meta http-equiv="refresh" content="0; url=thali-new.html">')
+    SITE["thali.html"] = ("Create Your Menu — Apna Catering", "Create your wedding menu.", '<section class="sec"><div class="wrap"><p class="lede">Taking you to <a href="menu-builder.html">Create your menu</a>…</p></div></section><script>location.replace("menu-builder.html")</script>', '<meta http-equiv="refresh" content="0; url=menu-builder.html">')
 
 
 
