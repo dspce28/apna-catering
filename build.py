@@ -14,9 +14,9 @@ import sys
 # Web3Forms access key: each enquiry is emailed to the client and kept on record. Empty = WhatsApp/email only.
 FORM_KEY = ""
 THEME = "b"  # the approved design (Version 2, Candlelit Durbar). Version 1 was retired.
-# "python3 build.py polish" builds the polished candidate into polish/ (its own Vercel project) for comparison
-POLISH = len(sys.argv) > 1 and sys.argv[1] == "polish"
-OUT = "polish" if POLISH else "durbar"
+# The polished finish is now the main site. "python3 build.py classic" builds the earlier finish into classic/ for reference.
+POLISH = not (len(sys.argv) > 1 and sys.argv[1] == "classic")
+OUT = "durbar" if POLISH else "classic"
 
 PAGES = [("index.html", "Home"), ("about.html", "About"), ("services.html", "Weddings & Events"),
          ("menus.html", "Menus"), ("contact.html", "Contact")]
@@ -1123,6 +1123,6 @@ if __name__ == "__main__":
             else:
                 shutil.copy(u, dst)
         print("graded", graded, "photos")
-        if POLISH and os.path.exists("durbar/vercel.json"):
+        if OUT != "durbar" and os.path.exists("durbar/vercel.json"):
             shutil.copy("durbar/vercel.json", os.path.join(OUT, "vercel.json"))  # clean URLs and image caching, same as the main site
         print("copied", len(used), "images")
