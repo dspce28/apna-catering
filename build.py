@@ -1125,4 +1125,6 @@ if __name__ == "__main__":
             else:
                 shutil.copy(u, dst)
         print("graded", graded, "photos")
+        if POLISH and os.path.exists("durbar/vercel.json"):
+            shutil.copy("durbar/vercel.json", os.path.join(OUT, "vercel.json"))  # clean URLs and image caching, same as the main site
         print("copied", len(used), "images")
