@@ -366,7 +366,7 @@ def diet_tag(d):
 
 
 FILTERS = '''<div class="mfilter" role="group" aria-label="Filter dishes">
-      <button aria-pressed="true" data-f="all">All</button><button aria-pressed="false" data-f="veg">Veg</button><button aria-pressed="false" data-f="jain">Jain</button><button aria-pressed="false" data-f="nonveg">Non-veg</button><button aria-pressed="false" data-f="live">Live</button>
+      <button aria-pressed="true" data-f="all">All</button><button aria-pressed="false" data-f="veg">Veg</button><button aria-pressed="false" data-f="nonveg">Non-veg</button><button aria-pressed="false" data-f="live">Live</button>
     </div>'''
 
 
@@ -622,7 +622,7 @@ def thali_new_page():
     </div>
     <aside class="tn-panel">
       <h2 class="tn-title">Live counters &amp; starters</h2>
-      <div class="tn-filter" role="group" aria-label="Diet"><button aria-pressed="true" data-f="all">All</button><button aria-pressed="false" data-f="veg">Veg</button><button aria-pressed="false" data-f="jain">Jain</button><button aria-pressed="false" data-f="nonveg">Non-veg</button></div>
+      <div class="tn-filter" role="group" aria-label="Diet"><button aria-pressed="true" data-f="all">All</button><button aria-pressed="false" data-f="veg">Veg</button><button aria-pressed="false" data-f="nonveg">Non-veg</button></div>
       {groups}
       <div class="tn-summary" hidden><ol class="tn-list"></ol></div>
       <div class="tn-nav"><button type="button" class="btn line tn-back">← Back</button><button type="button" class="btn tn-next">Next: main course <i>→</i></button></div>
@@ -632,6 +632,139 @@ def thali_new_page():
   </div>
 </section>
 <script src="thali-new.js" defer></script>'''
+
+
+# ---------------------------------------------------------------- Create your menu (menu-builder.html), for approval
+MB_COURSES = [  # key, title, note, [(subgroup, diet, [dishes])]   — from the client's "Bespoke Menu" list
+    ("chaat", "Chaat &amp; appetizers", "Served on arrival and at the chaat stall", [
+        (None, "veg", ["Papad: Plain, Jeera, Chilli or Black Pepper", "Aloo Papdi Chaat", "Fruit Chaat", "Raj Kachori Chaat", "Bhel Puri / Bhel Chaat", "Samosa Chaat",
+                       "Pani Puri / Gol Gappe", "Crisps, Mixed Nuts, Dry Fruit &amp; Nachos", "Exotic Fruit Kebab Skewers"]),
+        (None, "nonveg", ["Prawn Crackers"])]),
+    ("starters", "Starters &amp; canapés", "From the tandoor, the grill and the fryer", [
+        ("Chicken", "nonveg", ["Jeera Chicken", "Malai Chicken Tikka", "Chicken Tikka", "Chicken Achari Tikka", "Chicken Haryali Tikka", "Chicken Kali Mirch Tikka",
+                               "Chicken Shashlik", "Chicken Shish Kebab", "Chicken Mince &amp; Vegetable Wraps", "Chicken Seekh Kebab", "Chicken Reshmi Kebab",
+                               "Chicken Chapli Kebab", "Chicken Tandoori", "Baby Chicken Tandoori", "Tandoori Chicken Drumsticks", "Chicken Spring Roll",
+                               "Baby Chicken Grill", "Chicken Samosa", "Chicken Drumstick", "Chicken Steaks in Black Pepper Sauce", "Chicken Steaks in Peri Peri Sauce",
+                               "Chicken Pakora", "Chicken Tikka Platter", "Chicken Kathi Kebab", "Chicken Tikka Jaipur"]),
+        ("Lamb", "nonveg", ["Lamb Roast", "Lamb Pasanda", "Tandoori Lamb Chops", "Kashmiri Lamb Chops", "Ginger &amp; Black Pepper Lamb Chops", "Lamb Seekh Kebab",
+                            "Achari Lamb Seekh Kebab", "Peri Peri Seekh Kebab", "Lamb Chapli Kebab", "Lamb Shish Kebab", "Lamb Shami Kebab", "Lamb Tikka",
+                            "Lamb Achari Tikka", "Lamb Samosa", "Stuffed Peppers with Lamb Mince &amp; Pilau Rice", "Lamb Mince Wraps", "Mixed Kebab Platter"]),
+        ("Fish &amp; seafood", "nonveg", ["Amritsari Fish Masala", "Salmon Grill Masala", "Salmon Tikka", "Salmon Tandoori", "Salmon Tikki", "Salmon Pakora", "Fish Pakora",
+                                         "Finger Fish Cutlet", "Tawa Fish Masala", "King Prawn Tandoori", "King Prawn Tikka", "King Prawn Achari Tikka",
+                                         "King Prawn Shashlik", "King Prawn Tempura", "Garlic Chilli King Prawns"]),
+        ("Vegetarian", "veg", ["Aloo Tikki / Sweet Potato &amp; Chana Masala", "Cocktail Vegetable Samosa", "Paneer Muttar Samosa", "Hara Bhara Kebab", "Vegetable Seekh Kebab",
+                               "Vegetable Shami Kebab", "Paneer Kathi Kebab", "Shahi Stuffed Mushroom", "Vegetable Spring Roll", "Chilli Potato Wedges",
+                               "Cocktail Onion Bhaji", "Vegetable Pakora", "Mixed Pakora: Aloo, Baingan, Gobi, Mushroom, Palak", "Dal Kachori", "Punjabi Kachori",
+                               "Paneer Tikka", "Haryali Paneer Tikka", "Paneer Shashlik", "Achari Paneer Tikka", "Chilli Paneer", "Paneer Chutney Pakora",
+                               "Achari Baby Roast Potatoes", "Creamy Masala Baby Potatoes", "Spinach Roll", "Aloo Vermicelli Balls"])]),
+    ("mains", "Main course", "Curries for the wedding feast", [
+        ("Chicken", "nonveg", ["Punjabi Chicken &amp; Vegetables", "Chicken Badami Qorma", "Chicken Achari", "Chicken Adraki (Ginger)", "Chicken Desi Style", "Garlic Chilli Chicken",
+                               "Chicken Jalfrezi", "Chicken Karahi", "Chicken Balti", "Chicken Korma", "Chicken Kofta", "Chicken Tikka Masala", "Chicken Tikka Jaipuri",
+                               "Chicken Tikka Makhanwala", "Chicken Methi", "Chicken Saag", "Chicken Kofta Palak", "Chicken Choley", "Chicken Black Pepper",
+                               "Chicken Manchurian", "Chicken Dopiaza", "Chicken Chow Mein"]),
+        ("Lamb", "nonveg", ["Punjabi Lamb Bhuna", "Lamb Rogan Josh", "Lamb Pasanda", "Lamb Jalfrezi", "Lamb Karahi", "Lamb Aloo", "Lamb Desi Style", "Lamb Balti",
+                            "Lamb Makhni Masala", "Lamb Achari", "Lamb Kofta", "Lamb Kofta with Eggs", "Lamb Kofta Palak", "Seekh Kebab Masala", "Lamb Palak",
+                            "Lamb Aloo Okra Masala", "Lamb Karela", "Lamb Tinda Bhuna", "Lamb Keema Karahi", "Keema Muttar", "Aloo Keema"]),
+        ("Fish &amp; seafood", "nonveg", ["King Prawn Karahi", "King Prawn Jalfrezi", "Garlic Chilli King Prawn", "Jaipur King Prawn", "Salmon Karahi", "Salmon Balti",
+                                         "Jaipur Salmon Tikka", "Fish Kofta Masala", "Fish Manchurian"]),
+        ("Vegetarian", "veg", ["Mixed Vegetable Curry", "Indian Mixed Vegetable Masala", "Tawa Sabji (buffet only)", "Mixed Vegetable Makhni Masala", "Vegetable Kofta",
+                               "Quorn Jaipuri", "Vegetable Kofta Palak", "Vegetable Jalfrezi", "Baingan Bharta", "Achari Aloo Brinjal", "Okra Karahi", "Okra Dopiaza",
+                               "Achari Bhindi Masala", "Aloo Gobi Palak", "Tinda Dopiaza", "Tinda Masala", "Malai Kofta", "Shahi Paneer", "Paneer Jalfrezi",
+                               "Muttar Paneer", "Palak Paneer", "Paneer Kofta Palak", "Paneer Makhni", "Sweetcorn Paneer", "Saag Sweetcorn", "Sarson ka Saag",
+                               "Mushroom Palak", "Aloo Gobi", "Aloo Gobi Muttar", "Dum Aloo", "Jeera Aloo", "Aloo Tinda", "Aloo Bhindi", "Aloo Palak", "Aloo Methi",
+                               "Aloo Chana Curry", "Palak Choley", "Tinda Choley", "Aloo Choley", "Kabuli Chana", "Aloo Rajmah", "Dal Makhani", "Chana Dal",
+                               "Toor Dal / Dal Methi", "Gobi Manchurian", "Vegetable Manchurian", "Vegetable Chow Mein"])]),
+    ("rice", "Rice &amp; breads", "Made fresh on the day", [
+        ("Rice", "veg", ["Jeera Onion Pilau Rice", "Vegetable Pilau Rice", "Muttar Pilau Rice", "Chana Pilau Rice", "Aloo Pilau Rice", "Spinach Pilau Rice",
+                         "Tiranga Pilau Rice", "Fruit Pilau Rice"]),
+        ("Breads", "veg", ["Tandoori Naan", "Garlic &amp; Coriander Naan", "Rogni Naan", "Peshwari Naan", "Kulcha Naan", "Onion Kulcha Naan", "Paneer Methi Naan",
+                           "Tawa Roti", "Tandoori Roti", "Missi Roti", "Makki Roti", "Tawa Paratha", "Tandoori Paratha", "Aloo Paratha", "Aloo Methi Paratha",
+                           "Mooli Paratha", "Dal Paratha", "Puri", "Bhatura"]),
+        ("Breads", "nonveg", ["Keema Naan"])]),
+    ("sides", "Salads, raita &amp; chutneys", "Accompaniments for the table", [
+        ("Salads", "veg", ["Decorative Salad", "Kachumber Salad", "Russian Salad", "Mediterranean Salad", "Lachha Salad with Mint Dressing", "Pasta Salad",
+                           "Greek Feta Salad", "Cous Cous Salad", "Caesar Salad", "Ranch Salad", "Beetroot &amp; Red Onion Salad", "Wild Rice Salad", "Mango Salad",
+                           "Mixed Bean Salad"]),
+        ("Salads", "nonveg", ["Chicken Continental Salad"]),
+        ("Raita", "veg", ["Boondi Raita", "Cucumber &amp; Mint Raita", "Pineapple Raita", "Jeera Raita", "Aloo Raita", "Mint Raita", "Mixed Raita", "Onion Raita",
+                          "Dahi Bhalle", "Dahi Pakori"]),
+        ("Chutneys &amp; pickles", "veg", ["Plum Chutney", "Imli Chutney", "Mango Chutney", "Chilli &amp; Mango Chutney", "Fresh Mint &amp; Coriander Chutney",
+                                         "Apple Chutney", "Crushed Chilli Sauce", "Sweet Chilli Sauce", "Spiced Onions", "Green Chillies in Vinegar",
+                                         "Green Chilli Pickle", "Mixed Achari Pickle", "Carrot Pickle"])]),
+    ("desserts", "Desserts", "For the last dance and the doli", [
+        ("Indian sweets", "veg", ["Gulab Jamun with Dairy Ice Cream", "Gulab Jamun with Coconut Ice Cream", "Kala Jamun", "Zarda", "Rasgulla", "Rasmalai", "Barfi",
+                                  "Gajrela", "Fresh Jalebi", "Firni", "Kheer", "Falooda Kulfi", "Falooda with Dairy Ice Cream", "Kulfi: Mango, Malai, Pistachio"]),
+        ("Puddings &amp; ice cream", "veg", ["Sorbet Selection (20 varieties)", "Italian Ice Cream Selection (20 varieties)", "Individual Fruit Meringue Trifle",
+                                            "Pineapple Crumble", "Apple Crumble", "Profiteroles with Chocolate Sauce", "Triple Chocolate Cake", "Cupcake Selection",
+                                            "Mango, Strawberry &amp; Passion Fruit Pavlova", "Assorted Gateaux Selection", "Caramel Pudding with Summer Berries",
+                                            "Mango Sorbet with Winter Berries", "Fresh Mango Cup with Dairy Ice Cream", "Fresh Fruit Salad", "Exotic Fresh Fruit Platter",
+                                            "Ice Cream Stand"]),
+        ("After dinner", "veg", ["Tea", "Punjabi Tea", "Green Tea", "Masala Tea", "Coffee", "Mint Chocolates"])]),
+    ("drinks", "Drinks", "Lassi, the juice bar and more", [
+        (None, "veg", ["Mango Lassi", "Strawberry Lassi", "Original Lassi", "Falooda", "Fresh Orange Juice (juice bar)", "Fresh Watermelon Juice (juice bar)",
+                       "Fresh Pineapple Juice (juice bar)", "Fresh Apple Juice (juice bar)", "Fresh Carrot Juice (juice bar)", "Fresh Lemonade", "Fruit Punch",
+                       "Ginger Beer", "Iced Tea", "Tropicana Orange Juice", "Rubicon: Mango, Guava, Passion Fruit, Pomegranate and more", "Shloer",
+                       "Appletiser / Fruitiser", "Soft drinks &amp; mineral water"])]),
+]
+
+
+def menu_builder_page():
+    tabs = "".join(f'<button type="button" class="mb-tab" data-i="{i}"><b>{i + 1}</b><span>{t}</span></button>' for i, (k, t, n, d) in enumerate(MB_COURSES))
+    tabs += f'<button type="button" class="mb-tab" data-i="{len(MB_COURSES)}"><b>✓</b><span>Your menu</span></button>'
+    groups = ""
+    for i, (k, t, n, subs) in enumerate(MB_COURSES):
+        # dishes of the same subgroup (e.g. veg and non-veg breads) share one heading
+        order, bysub = [], {}
+        for sub, di, names in subs:
+            if sub not in bysub:
+                order.append(sub); bysub[sub] = []
+            bysub[sub] += [(nm, di) for nm in names]
+        blocks = ""
+        for sub in order:
+            cards = "".join(
+                f'<button type="button" class="mb-dish" data-course="{k}" data-name="{nm}" data-diet="{di}" aria-pressed="false">'
+                f'<i class="mb-dot {"nv" if di == "nonveg" else "v"}" aria-hidden="true"></i><span class="mb-dn">{nm}</span><b class="mb-tick" aria-hidden="true">✓</b></button>'
+                for nm, di in bysub[sub])
+            blocks += (f'<h3 class="mb-sub">{sub}</h3>' if sub else "") + f'<div class="mb-dishes">{cards}</div>'
+        groups += f'<div class="mb-group" data-i="{i}"{"" if i == 0 else " hidden"}><p class="mb-note">{n}. Pick as many as you like.</p>{blocks}</div>'
+    courses = "".join(
+        f'<section class="mc-course" data-course="{k}"><h3>{t}</h3><ul></ul><p class="mc-empty">To be chosen</p></section>' for k, t, n, d in MB_COURSES)
+    return f'''<section class="mb" aria-label="Create your wedding menu">
+  <div class="wrap mb-top">
+    <p class="crumbs"><a href="index.html">Home</a> &nbsp;/&nbsp; Create your menu</p>
+    <h1 class="display">Create your <em>wedding menu.</em></h1>
+    <p class="lede">From the chaat counter to the last gulab jamun, choose your dishes course by course and watch your menu card come together.</p>
+    <nav class="mb-tabs" aria-label="Courses">{tabs}</nav>
+  </div>
+  <div class="wrap mb-grid">
+    <div class="mb-pick">
+      <div class="mb-head"><h2 class="mb-title">{MB_COURSES[0][1]}</h2>
+        <div class="mb-filter" role="group" aria-label="Diet"><button aria-pressed="true" data-f="all">All</button><button aria-pressed="false" data-f="veg">Veg</button><button aria-pressed="false" data-f="nonveg">Non-veg</button></div></div>
+      {groups}
+      <div class="mb-done" hidden>
+        <p class="mb-note">Your menu is ready. Add your names and date on the card, then send it to us for a personal quote and a free tasting.</p>
+        <div class="mb-actions"><button type="button" class="btn mb-send">Send on WhatsApp <i>→</i></button><button type="button" class="btn line mb-print">Print or save as PDF</button><button type="button" class="btn line mb-clear">Start again</button></div>
+      </div>
+      <div class="mb-nav"><button type="button" class="btn line mb-back" hidden>← Back</button><button type="button" class="btn mb-next">Next: {MB_COURSES[1][1]} <i>→</i></button></div>
+      <p class="mb-msg" role="status"></p>
+    </div>
+    <aside class="mb-card-wrap" aria-label="Your menu card">
+      <article class="mc">
+        <div class="mc-in">
+          <img class="mc-logo" src="img/logo-256.png" srcset="img/logo-256.png 1x, img/logo-512.png 2x" alt="" width="70" height="70">
+          <p class="mc-kicker">The wedding feast of</p>
+          <p class="mc-names"><span contenteditable="true" spellcheck="false" data-ph="Name" class="mc-n1"></span> <i>&amp;</i> <span contenteditable="true" spellcheck="false" data-ph="Name" class="mc-n2"></span></p>
+          <p class="mc-date"><input type="date" aria-label="Wedding date"></p>
+          <div class="mc-orn" aria-hidden="true"></div>
+          {courses}
+          <p class="mc-foot">Prepared with love by Apna Catering · Glasgow · Since 1995</p>
+        </div>
+      </article>
+      <button type="button" class="mb-peek btn" hidden>View your menu <b>0</b></button>
+    </aside>
+  </div>
+</section>
+<script src="menu-builder.js" defer></script>'''
 
 
 # ---------------------------------------------------------------- pages
@@ -885,6 +1018,7 @@ SITE = {
 }
 
 if THEME == "b":
+    SITE["menu-builder.html"] = ("Create Your Wedding Menu — Apna Catering", "Choose your wedding menu course by course, from chaat to desserts, and send it to us for a quote.", menu_builder_page(), '<link rel="stylesheet" href="menu-builder.css">')
     SITE["gallery.html"] = ("Gallery — Apna Catering", "Walk through a candlelit hallway of the dishes and service we bring to weddings across Scotland.", hall(), '<link rel="stylesheet" href="hall.css">')
     SITE["thali-new.html"] = ("Prepare Your Thali — Apna Catering", "Prepare your own wedding thalis: starters and live counters, main course, desserts.", thali_new_page(), '<link rel="stylesheet" href="thali-new.css">')
     # the old thali page now forwards to the new one, so links already shared keep working
@@ -915,7 +1049,7 @@ if __name__ == "__main__":
         print("wrote", os.path.join(OUT, fn))
     if THEME == "b":
         # a self-contained folder: its own copies of the code and only the images it uses
-        for f in ("site.css", "site.js", "durbar.css", "durbar.js", "thali-new.css", "thali-new.js", "hall.css", "hall.js", "loader.css", "loader.js"):
+        for f in ("site.css", "site.js", "durbar.css", "durbar.js", "thali-new.css", "thali-new.js", "hall.css", "hall.js", "loader.css", "loader.js", "menu-builder.css", "menu-builder.js"):
             shutil.copy(f, os.path.join(OUT, f))
         used = set()
         for fn in os.listdir(OUT):

@@ -1,0 +1,91 @@
+/* Create your menu: choose course by course; the dishes are written onto a printed wedding menu card */
+.mb{position:relative;padding:130px 0 90px;background:#f6ecd8 url(img/paper.webp) center/cover;color:#3a0f19}
+.mb .crumbs,.mb .crumbs a{color:#8a5d1c}
+.mb-top .display{font-size:var(--t-h2);line-height:1.05;margin:6px 0 12px;color:#3a0f19}.mb-top .display em{color:#9a6b22}
+.mb-top .lede{color:#5a3b32;max-width:52ch}
+.mb-tabs{display:flex;flex-wrap:wrap;gap:8px;margin:28px 0 34px}
+.mb-tab{display:inline-flex;align-items:center;gap:10px;padding:7px 16px 7px 7px;border-radius:99px;font-size:12.5px;font-weight:600;color:#6b4b40;box-shadow:inset 0 0 0 1px rgba(140,98,34,.35);transition:background .4s,color .4s}
+.mb-tab b{display:grid;place-items:center;width:28px;height:28px;border-radius:50%;font-family:var(--serif);font-weight:400;font-size:14px;color:#9a6b22;box-shadow:inset 0 0 0 1px rgba(140,98,34,.45)}
+.mb-tab[aria-current]{background:#5a0f1f;color:#fbf3e4;box-shadow:none}.mb-tab[aria-current] b{background:#d4a85a;color:#2a050c;box-shadow:none}
+.mb-tab.has b{background:rgba(212,168,90,.28)}
+.mb-grid{display:grid;grid-template-columns:1fr minmax(340px,.85fr);gap:clamp(28px,4vw,64px);align-items:start}
+.mb-head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:14px;margin-bottom:6px}
+.mb-title{font-family:var(--serif);font-weight:400;font-size:var(--t-h3);color:#3a0f19}
+.mb-filter{display:inline-flex;gap:4px;padding:4px;border-radius:99px;box-shadow:inset 0 0 0 1px rgba(140,98,34,.35)}
+.mb-filter button{padding:8px 14px;border-radius:99px;font-size:11px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:#6b4b40}
+.mb-filter button[aria-pressed=true]{background:#5a0f1f;color:#fbf3e4}
+.mb-note{font-size:var(--t-small);color:#6b4b40;margin:6px 0 18px}
+.mb-dishes{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:10px}
+.mb-dish{position:relative;display:grid;grid-template-columns:auto 1fr;gap:2px 10px;align-items:start;padding:14px 38px 14px 14px;text-align:left;border-radius:14px;
+  background:rgba(255,252,244,.7);box-shadow:inset 0 0 0 1px rgba(140,98,34,.22);transition:background .3s,box-shadow .3s,transform .25s;opacity:0;animation:mb-in .5s ease forwards;animation-delay:calc(var(--k,0) * 40ms)}
+@keyframes mb-in{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.mb-dish:hover{background:#fffaf0;box-shadow:inset 0 0 0 1px rgba(140,98,34,.5),0 12px 24px -16px rgba(58,15,25,.45);transform:translateY(-2px)}
+.mb-dish[aria-pressed=true]{background:#5a0f1f;box-shadow:none}
+.mb-dish[aria-pressed=true] .mb-dn{color:#fbf3e4}.mb-dish[aria-pressed=true] .mb-dl{color:rgba(251,243,228,.7)}
+.mb-dot{grid-row:1/3;width:12px;height:12px;margin-top:5px;border-radius:2px;box-shadow:inset 0 0 0 1.5px currentColor;position:relative}
+.mb-dot::after{content:"";position:absolute;inset:3px;border-radius:50%;background:currentColor}
+.mb-dot.v{color:#2e7d32}.mb-dot.nv{color:#a1281f}
+.mb-dn{font-family:var(--serif);font-size:19px;color:#3a0f19;line-height:1.2}
+.mb-dl{font-size:12.5px;color:#6b4b40;line-height:1.45}
+.mb-tick{position:absolute;right:12px;top:12px;display:grid;place-items:center;width:22px;height:22px;border-radius:50%;font-size:12px;color:#2a050c;background:#d4a85a;transform:scale(0);transition:transform .35s cubic-bezier(.2,1.6,.4,1)}
+.mb-dish[aria-pressed=true] .mb-tick{transform:scale(1)}
+.mb-dish.hide{display:none}
+.mb-nav,.mb-actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:26px}
+.mb-nav [hidden]{display:none}
+.mb .btn.line{color:#7a1626;box-shadow:inset 0 0 0 1px rgba(122,22,38,.45)}
+.mb-msg{min-height:22px;margin-top:10px;font-size:var(--t-small);color:#8a5d1c}
+/* the menu card */
+.mb-card-wrap{position:sticky;top:96px}
+.mc{position:relative;padding:14px;border-radius:4px;background:#fffaf0 url(img/paper.webp) center/cover;box-shadow:0 40px 70px -40px rgba(58,15,25,.6),0 2px 6px rgba(58,15,25,.12);transform:rotate(.6deg)}
+.mc-in{position:relative;max-height:calc(100svh - 150px);overflow:auto;padding:28px clamp(22px,3vw,40px) 26px;text-align:center;border:1px solid rgba(154,107,34,.55);outline:1px solid rgba(154,107,34,.3);outline-offset:-6px;scrollbar-width:thin}
+.mc-logo{display:block;width:64px;height:auto;margin:0 auto 8px}
+.mc-kicker{font-size:10.5px;font-weight:600;letter-spacing:.3em;text-transform:uppercase;color:#9a6b22}
+.mc-names{margin:6px 0 2px;font-family:var(--serif);font-size:clamp(24px,2.2vw,32px);color:#3a0f19;line-height:1.2}
+.mc-names i{font-style:italic;color:#9a6b22;padding:0 4px}
+.mc-names span{display:inline-block;min-width:3.2em;border-bottom:1px dashed rgba(154,107,34,.5);outline:none}
+.mc-names span:empty::before{content:attr(data-ph);color:rgba(58,15,25,.3)}
+.mc-names span:focus{border-bottom-color:#9a6b22}
+.mc-date input{font:inherit;font-size:13px;letter-spacing:.12em;color:#6b4b40;background:none;border:0;text-align:center;color-scheme:light}
+.mc-orn{width:150px;height:22px;margin:12px auto 6px;background:linear-gradient(#b8873a,#b8873a) center/100% 1px no-repeat;position:relative}
+.mc-orn::after{content:"";position:absolute;left:50%;top:50%;width:10px;height:10px;translate:-50% -50%;rotate:45deg;background:#b8873a}
+.mc-course{margin-top:18px}
+.mc-course h3{font-family:var(--serif);font-weight:400;font-size:13px;letter-spacing:.24em;text-transform:uppercase;color:#9a6b22}
+.mc-course ul{list-style:none;margin:6px 0 0;padding:0}
+.mc-course li{font-family:var(--serif);font-size:18px;line-height:1.55;color:#3a0f19}
+.mc-course li span{display:inline-block;clip-path:inset(0 100% 0 0);animation:mc-ink .6s cubic-bezier(.5,0,.2,1) forwards}
+@keyframes mc-ink{to{clip-path:inset(0 0 0 0)}}
+.mc-course li.out{animation:mc-out .3s ease forwards}
+@keyframes mc-out{to{opacity:0;transform:translateX(8px)}}
+.mc-course li small{display:block;font-family:var(--sans);font-size:11px;color:#8a6a5c;margin-top:-3px}
+.mc-empty{font-family:var(--serif);font-style:italic;font-size:14px;color:rgba(58,15,25,.3);margin-top:4px}
+.mc-course.has .mc-empty{display:none}
+.mc-course.now h3{color:#5a0f1f}.mc-course.now h3::before,.mc-course.now h3::after{content:" ✦ ";color:#d4a85a}
+.mc-foot{margin-top:22px;font-size:10px;letter-spacing:.2em;text-transform:uppercase;color:#9a6b22}
+.mb-peek{display:none}
+@media (max-width:900px){
+  .mb{padding-top:100px}
+  .mb-grid{grid-template-columns:1fr}
+  .mb-card-wrap{position:static}.mc{transform:none}.mc-in{max-height:none}
+  .mb-tab span{display:none}.mb-tab[aria-current] span{display:inline}.mb-tab{padding:6px}.mb-tab[aria-current]{padding-right:14px}
+  .mb-dishes{grid-template-columns:1fr}
+  .mb-peek:not([hidden]){display:inline-flex;position:fixed;left:50%;bottom:86px;z-index:30;translate:-50% 0;box-shadow:0 14px 30px -10px rgba(0,0,0,.5)}
+  .mb-peek b{display:grid;place-items:center;min-width:22px;height:22px;margin-left:8px;border-radius:99px;background:#2a050c;color:#f0d28e;font-size:12px}
+}
+@media print{
+  body *{visibility:hidden}.mc,.mc *{visibility:visible}
+  .mc{position:fixed;left:0;top:0;width:100%;transform:none;box-shadow:none}.mc-in{max-height:none;overflow:visible}
+  .mc-course li span{clip-path:none;animation:none}.mc-empty,.mc-names span:empty::before{display:none}
+}
+@media (prefers-reduced-motion:reduce){.mb-dish,.mc-course li span{animation:none;opacity:1;clip-path:none}}
+
+/* the client's full list: name-only chips grouped under small headings */
+.mb-sub{margin:22px 0 10px;font-family:var(--sans);font-size:11px;font-weight:600;letter-spacing:.24em;text-transform:uppercase;color:#9a6b22}
+.mb-sub[hidden],.mb-dishes[hidden],.mb-filter[hidden]{display:none}
+.mb-dishes{grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:8px}
+.mb-dish{grid-template-columns:auto 1fr;align-items:center;padding:11px 34px 11px 12px;border-radius:12px}
+.mb-dot{grid-row:auto;margin-top:0}
+.mb-dn{font-size:16px}
+.mb-tick{top:50%;margin-top:-11px}
+body:has(.mb) .nav{background:rgba(var(--bg-rgb),.94);box-shadow:0 1px 0 var(--line-gold)}
+@media (max-width:900px){.mb-dishes{grid-template-columns:1fr 1fr}.mb-dn{font-size:14.5px}}
+@media (max-width:420px){.mb-dishes{grid-template-columns:1fr}}
