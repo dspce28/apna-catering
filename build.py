@@ -14,7 +14,9 @@ import sys
 # Web3Forms access key: each enquiry is emailed to the client and kept on record. Empty = WhatsApp/email only.
 FORM_KEY = ""
 THEME = "b"  # the approved design (Version 2, Candlelit Durbar). Version 1 was retired.
-OUT = "durbar"
+# "python3 build.py polish" builds the polished candidate into polish/ (its own Vercel project) for comparison
+POLISH = len(sys.argv) > 1 and sys.argv[1] == "polish"
+OUT = "polish" if POLISH else "durbar"
 
 PAGES = [("index.html", "Home"), ("about.html", "About"), ("services.html", "Weddings & Events"),
          ("menus.html", "Menus"), ("contact.html", "Contact")]
@@ -100,7 +102,7 @@ def head(title, desc, preload=""):
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="{FONTS}" rel="stylesheet">
 {preload}
-<link rel="stylesheet" href="site.css">{'<link rel="stylesheet" href="durbar.css">' if THEME == "b" else ""}<link rel="stylesheet" href="loader.css">
+<link rel="stylesheet" href="site.css">{'<link rel="stylesheet" href="durbar.css">' if THEME == "b" else ""}<link rel="stylesheet" href="loader.css">{'<link rel="stylesheet" href="polish.css">' if POLISH else ""}
 <script type="application/ld+json">
 {{"@context":"https://schema.org","@type":"FoodEstablishment","name":"Apna Catering","servesCuisine":["Indian","Punjabi"],"foundingDate":"1995","telephone":["+447818478036","+447828218002"],"email":"hello@apnacatering.co.uk","areaServed":"Scotland","address":{{"@type":"PostalAddress","streetAddress":"4 Glebe Street","addressLocality":"East Kilbride, Glasgow","addressRegion":"Scotland","postalCode":"G74 4LY","addressCountry":"GB"}},"url":"https://apnacatering.co.uk"}}
 </script>
@@ -141,8 +143,8 @@ def footer():
 
 
 def page(active, title, desc, body, preload=""):
-    return (head(title, desc, preload) + f'<body>\n<script src="loader.js"></script>\n{nav(active)}<main>\n{body}\n</main>\n{footer()}{B_SPINE if THEME == "b" else ""}'
-            '<script src="site.js" defer></script>' + ('<script src="durbar.js" defer></script>' if THEME == "b" else '') + '\n</body>\n</html>\n')
+    return (head(title, desc, preload) + f'<body{" class=\"polish\"" if POLISH else ""}>\n<script src="loader.js"></script>\n{nav(active)}<main>\n{body}\n</main>\n{footer()}{B_SPINE if THEME == "b" else ""}'
+            '<script src="site.js" defer></script>' + ('<script src="durbar.js" defer></script>' if THEME == "b" else '') + ('<script src="polish.js" defer></script>' if POLISH else '') + '\n</body>\n</html>\n')
 
 
 def cta(title="Let’s plan <em>your celebration.</em>", text="Tell us your date, guests and traditions. We reply within one working day and invite you to a tasting.", rose_pos="bl"):
@@ -801,8 +803,8 @@ def menu_builder_page():
       <div class="mb-pair" hidden aria-live="polite"><p><b>Pairs beautifully with</b> <span class="mb-pair-for"></span></p><div class="mb-pair-list"></div></div>
       {groups}
       <div class="mb-done" hidden>
-        <p class="mb-note">Your menu is ready. Add your names and date, then send it to us for a personal quote and a free tasting.</p>
-        <div class="mb-actions"><button type="button" class="btn mb-send">Send on WhatsApp <i>→</i></button><button type="button" class="btn line mb-print">Print or save as PDF</button><button type="button" class="btn line mb-clear">Start again</button></div>
+        <p class="mb-note">Your menu is ready. Add your names and date, then send it to us for a personal quote and a free tasting. Your menu is saved on this device, so you can come back to it.</p>
+        <div class="mb-actions"><button type="button" class="btn mb-send">Send on WhatsApp <i>→</i></button><button type="button" class="btn line mb-email">Email me my menu</button><button type="button" class="btn line mb-print">Print or save as PDF</button><button type="button" class="btn line mb-clear">Start again</button></div>
       </div>
       <div class="mb-nav"><button type="button" class="btn line mb-back" hidden>← Back</button><button type="button" class="btn mb-next">Next: {courses[1][1]} <i>→</i></button></div>
       <p class="mb-msg" role="status"></p>
@@ -847,7 +849,7 @@ HOME = f'''{hero_b() if THEME == "b" else HERO_A}
   </div>
 </section>
 
-{stage()}{"\n\n" + planner() if THEME == "b" else ""}
+{stage()}{"\n\n" + planner() if THEME == "b" and not POLISH else ""}
 
 {menu_board()}{"\n\n" + thali_teaser() if THEME == "b" else ""}
 
@@ -859,7 +861,7 @@ HOME = f'''{hero_b() if THEME == "b" else HERO_A}
 
 {quotes()}
 
-{countdown() if THEME == "b" else cta()}'''
+{countdown() if THEME == "b" and not POLISH else cta()}'''
 
 ABOUT = f'''{phero("Our story", "Love for food, <em>since 1995.</em>", "A Glasgow family kitchen that has grown up with the city’s Asian community, one celebration at a time.", "p-tablesetting", "")}
 
@@ -1101,7 +1103,7 @@ if __name__ == "__main__":
         print("wrote", os.path.join(OUT, fn))
     if THEME == "b":
         # a self-contained folder: its own copies of the code and only the images it uses
-        for f in ("site.css", "site.js", "durbar.css", "durbar.js", "thali-new.css", "thali-new.js", "hall.css", "hall.js", "loader.css", "loader.js", "menu-builder.css", "menu-builder.js"):
+        for f in ("site.css", "site.js", "durbar.css", "durbar.js", "thali-new.css", "thali-new.js", "hall.css", "hall.js", "loader.css", "loader.js", "menu-builder.css", "menu-builder.js") + (("polish.css", "polish.js") if POLISH else ()):
             shutil.copy(f, os.path.join(OUT, f))
         used = set()
         for fn in os.listdir(OUT):

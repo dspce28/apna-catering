@@ -1,0 +1,74 @@
+/* Polish pass (polish build only): one spacing scale, one button family, one set of radii and shadows,
+   consistent hover feedback, visible focus, one way of showing diet, and phone ergonomics. */
+:root{
+  --r-s:12px;--r-m:20px;--r-l:28px;                                  /* three corner radii */
+  --sh-1:0 14px 28px -18px rgba(30,4,10,.55);                         /* resting card */
+  --sh-2:0 26px 44px -22px rgba(30,4,10,.7);                          /* lifted card */
+  --ease-ui:cubic-bezier(.2,.75,.2,1);--t-ui:.35s;                    /* one feel for every hover */
+  --sec-y:clamp(84px,10vw,150px);                                     /* one section rhythm */
+}
+/* ---------- one section rhythm ---------- */
+.polish .sec{padding-top:var(--sec-y);padding-bottom:var(--sec-y)}
+.polish .sec.sand+.sec.sand,.polish .sec.paper+.sec.paper{padding-top:0}
+.polish .bk-sec{padding-top:calc(var(--sec-y) * .6);padding-bottom:calc(var(--sec-y) * .5)}
+.polish .sec.sboard{padding:0}
+/* ---------- one button family: gold filled and outline, one size ---------- */
+.polish .btn{padding:15px 28px;min-height:48px;font-size:12px;letter-spacing:.16em;border-radius:99px;transition:transform var(--t-ui) var(--ease-ui),box-shadow var(--t-ui) var(--ease-ui),background .35s,color .35s}
+.polish .btn:hover{transform:translateY(-2px)}
+.polish .btn:active{transform:translateY(0) scale(.98)}
+.polish .mb-special .btn,.polish .mb-actions .btn,.polish .mb-nav .btn,.polish .tn-nav .btn{padding:15px 28px}
+.polish .link{display:inline-flex;align-items:center;gap:8px;min-height:44px}
+/* ---------- three radii, two shadows ---------- */
+.polish .mb-dish,.polish .mb-special input,.polish .mb-pair-list button{border-radius:var(--r-s)}
+.polish .mb-combo,.polish .mb-hero,.polish .mb-special,.polish .mb-pair,.polish .hg-card,.polish .st-head,.polish .tz-img,.polish .pl-card{border-radius:var(--r-m)}
+.polish .form,.polish .st-panel:not(.arch){border-radius:var(--r-l)}
+.polish .mb-dish,.polish .mb-combo,.polish .hg-card{box-shadow:var(--sh-1),inset 0 0 0 1px rgba(140,98,34,.22)}
+/* ---------- one hover feel for every card ---------- */
+.polish .mb-dish,.polish .mb-combo,.polish .hg-card,.polish .station .arch,.polish .sig .arch,.polish .pl-card{transition:transform var(--t-ui) var(--ease-ui),box-shadow var(--t-ui) var(--ease-ui),background .3s}
+.polish .mb-dish:hover,.polish .mb-combo:hover,.polish .station:hover .arch,.polish .sig article:hover .arch,.polish .pl-card:hover{transform:translateY(-3px);box-shadow:var(--sh-2)}
+.polish .hg-row.in .hg-card:hover{box-shadow:var(--sh-2)}
+/* ---------- visible focus everywhere ---------- */
+.polish :focus-visible{outline:2px solid #f0d28e;outline-offset:3px;border-radius:6px}
+.polish .sec.paper :focus-visible,.polish .mb :focus-visible,.polish .hx.light :focus-visible,.polish .phero.light :focus-visible{outline-color:#9a6b22}
+.polish .skip{position:fixed;left:16px;top:-60px;z-index:10001;padding:12px 18px;border-radius:99px;background:#f0d28e;color:#2a050c;font-weight:600;font-size:13px;transition:top .25s}
+.polish .skip:focus{top:12px}
+/* ---------- one way of showing diet: the square veg / non-veg mark, everywhere ---------- */
+.polish .bdish .tags{display:inline-flex;align-items:center;gap:6px}
+.polish .bdish .tags::before{content:"";flex:none;width:2.4cqw;height:2.4cqw;min-width:9px;min-height:9px;border-radius:2px;box-shadow:inset 0 0 0 1.5px currentColor;
+  background:radial-gradient(circle,currentColor 0 32%,transparent 36%);color:#2e7d32}
+.polish .bdish[data-diet*=nonveg] .tags::before{color:#a1281f}
+.polish .bdish[data-diet=bar] .tags::before{display:none}
+.polish .mb-filter [data-f=veg]::before,.polish .mb-filter [data-f=nonveg]::before,.polish .mfilter [data-f=veg]::before,.polish .mfilter [data-f=nonveg]::before{
+  content:"";display:inline-block;width:10px;height:10px;margin-right:6px;vertical-align:-1px;border-radius:2px;box-shadow:inset 0 0 0 1.5px currentColor;background:radial-gradient(circle,currentColor 0 32%,transparent 36%);color:#2e7d32}
+.polish .mb-filter [data-f=nonveg]::before,.polish .mfilter [data-f=nonveg]::before{color:#a1281f}
+.polish .mb-filter [aria-pressed=true]::before{color:#9fe0a3}.polish .mb-filter [data-f=nonveg][aria-pressed=true]::before{color:#ffb3a8}
+/* ---------- one signature: the gold arch and line; the hero side words go ---------- */
+.polish .hx-side{display:none}
+/* ---------- phones ---------- */
+@media (max-width:900px){
+  .polish .mb-tab,.polish .mb-dish,.polish .mbk-ctl button,.polish .mb-filter button,.polish .mbar a{min-height:44px}
+  .polish .mbk-ctl button{width:44px}
+  .polish .mb-names input{min-height:44px}
+  .polish .mb-dish{padding-top:12px;padding-bottom:12px}
+  /* the builder's Back / Next stay at the thumb, above the quick-contact bar; the menu shortcut joins them */
+  .polish .mb-nav{position:sticky;bottom:78px;z-index:20;margin:20px -6px 0;padding:8px;border-radius:99px;background:rgba(246,236,216,.94);
+    box-shadow:0 0 0 1px rgba(140,98,34,.35),0 14px 28px -16px rgba(58,15,25,.5);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
+  .polish .mb-nav .btn{flex:1;padding:13px 16px}.polish .mb-nav .mb-back{flex:0 0 auto}
+  .polish .mb-nav .pol-menu{flex:0 0 auto;padding:13px 16px}
+  .polish .mb-book-col .mb-peek{display:none!important}
+  /* gallery corridor: no live blur or blend layers on phones, so it stays smooth */
+  .polish .hall-card{filter:none!important}
+  .polish .hall-room .wl::after,.polish .hall-room .wr::after{display:none}
+  .polish .hall-view::after{background:radial-gradient(120% 90% at 50% 50%,transparent 60%,rgba(8,1,3,.6))}
+}
+@media (max-width:700px){.polish .sec{--sec-y:76px}}
+/* phones: the gallery becomes a swipe carousel (same photos, ending on the wedding photo) */
+.polish .hall.swipe{padding:var(--sec-y) 0 calc(var(--sec-y) * .7)}
+.polish .hall.swipe .hall-world{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;padding:0 16px 18px;-webkit-overflow-scrolling:touch;scrollbar-width:none}
+.polish .hall.swipe .hall-world::-webkit-scrollbar{display:none}
+.polish .hall.swipe .hall-card,.polish .hall.swipe .hall-door{flex:0 0 74vw;scroll-snap-align:center;margin:0 0 30px;aspect-ratio:4/5}
+.polish .hall.swipe .hall-card img,.polish .hall.swipe .hall-door img{border-radius:var(--r-m)}
+.polish .hall.swipe .hall-cap{top:calc(100% + 10px);font-size:15px}
+.polish .hall.swipe .hall-head{margin-bottom:22px}
+@media (max-width:900px){.polish .glass-toggle button,.polish .quote-dots button{min-height:44px}}
+.polish .hall.swipe .hall-pin{display:flex;flex-direction:column}.polish .hall.swipe .hall-head{order:-1}

@@ -1,0 +1,31 @@
+/* First-visit loader: the emblem fills with colour like a glass, then flies into its place in the navbar. */
+.ld{position:fixed;inset:0;z-index:9999;display:grid;place-items:center;--ls:1;
+  background:radial-gradient(60% 55% at 50% 50%,#4a0b18,#2c050e 62%,#1c030a)}
+.ld::before{content:"";position:absolute;inset:0;opacity:.06;background:url(img/brocade.webp) center/520px;mix-blend-mode:screen}
+.ld.fade{transition:opacity calc(.5s * var(--ls)) ease calc(.15s * var(--ls));opacity:0;pointer-events:none}
+.ld-box{position:relative;display:grid;justify-items:center;gap:18px}
+.ld-brand{display:flex;align-items:center;gap:16px}
+/* the emblem: a dim silhouette with the full-colour logo rising inside it */
+.ld-mark{position:relative;width:clamp(96px,10vw,132px);aspect-ratio:1;flex:none;will-change:transform}
+.ld-mark i{position:absolute;inset:0;background:url(img/logo-mark.png) center/contain no-repeat}
+.ld-mark .dim{filter:grayscale(1) brightness(.32) contrast(1.1);opacity:.9}
+.ld-mark .fill{clip-path:inset(100% 0 0 0);filter:drop-shadow(0 0 14px rgba(255,200,120,.25))}
+.ld-mark .shine{-webkit-mask:url(img/logo-mark.png) center/contain no-repeat;mask:url(img/logo-mark.png) center/contain no-repeat;opacity:0;
+  background:linear-gradient(115deg,transparent 35%,rgba(255,246,220,.9) 48%,rgba(255,226,160,.5) 52%,transparent 64%) -150% 0/250% 100% no-repeat;mix-blend-mode:screen}
+.ld-mark .shine.go{opacity:1;animation:ld-shine calc(.6s * var(--ls)) ease-in-out forwards}
+@keyframes ld-shine{to{background-position:150% 0}}
+.ld-name b{display:block;font-family:"Playfair Display",Georgia,serif;font-weight:400;font-size:clamp(34px,3.6vw,48px);line-height:1;color:#f6ead2}
+.ld-name small{display:block;margin-top:8px;font-family:Manrope,system-ui,sans-serif;font-size:10.5px;font-weight:600;letter-spacing:.3em;text-transform:uppercase;color:#d4a85a}
+/* progress */
+.ld-bar{position:relative;width:min(240px,60vw);height:1px;background:rgba(212,168,90,.22)}
+.ld-bar i{position:absolute;left:0;top:0;bottom:0;width:0;background:linear-gradient(90deg,#9a6b22,#f0d28e);box-shadow:0 0 8px rgba(240,210,142,.6)}
+.ld-pc{font-family:Manrope,system-ui,sans-serif;font-size:10.5px;font-weight:600;letter-spacing:.26em;text-transform:uppercase;color:#e9cf94;font-variant-numeric:tabular-nums}
+.ld.fly .ld-name,.ld.fly .ld-bar,.ld.fly .ld-pc{transition:opacity calc(.3s * var(--ls)) ease;opacity:0}
+@media (prefers-reduced-motion:reduce){.ld-mark .fill{clip-path:none}.ld-mark .dim,.ld-mark .shine{display:none}}
+/* while the emblem flies to the navbar, the wine curtain melts away so it lands on the real page */
+.ld{transition:background-color .1s}
+.ld.fly{background:transparent;transition:background calc(.7s * var(--ls)) ease}
+.ld.fly::before{transition:opacity calc(.5s * var(--ls));opacity:0}
+.ld.fly::after{content:"";position:absolute;inset:0;z-index:-1;background:radial-gradient(60% 55% at 50% 50%,#4a0b18,#2c050e 62%,#1c030a);animation:ld-melt calc(.75s * var(--ls)) cubic-bezier(.7,0,.2,1) forwards}
+@keyframes ld-melt{to{opacity:0}}
+.ld-box{position:relative;z-index:1}

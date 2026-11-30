@@ -123,7 +123,7 @@
     const build = () => {
       const im = current();
       if (!im.complete || !im.naturalWidth) { im.addEventListener('load', build, { once: true }); return; }
-      const r = glass.getBoundingClientRect(); dpr = Math.min(2, devicePixelRatio || 1);
+      const r = glass.getBoundingClientRect(); dpr = Math.min(matchMedia('(pointer: coarse)').matches ? 1.25 : 2, devicePixelRatio || 1);
       W = cv.width = Math.round(r.width * dpr); H = cv.height = Math.round(r.height * dpr);
       const tiny = document.createElement('canvas'); tiny.width = Math.max(8, Math.round(W / 26)); tiny.height = Math.max(8, Math.round(H / 26));
       const tc = tiny.getContext('2d'), s = Math.max(tiny.width / im.naturalWidth, tiny.height / im.naturalHeight);
