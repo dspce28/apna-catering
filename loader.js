@@ -96,11 +96,12 @@
         let went = false;
         const go = (withSound) => {
           if (went) return; went = true;
-          const m = window.apnaMusic; if (m) { if (withSound) m.start(); else m.off(); }
+          const m = window.apnaMusic; if (m) { if (withSound) m.start(true); else m.off(); }
           // photo-real entrance: its wall (the same background as this loader) fades in over the logo, so the logo dissolves into it
-          if (window.apnaJharokhaPhoto) { el.classList.add('leave'); window.apnaJharokhaPhoto(() => hideNav(false)); setTimeout(() => el.remove(), 900); return; }
+          const settle = () => { hideNav(false); if (window.apnaMusic && window.apnaMusic.settle) window.apnaMusic.settle(); };
+          if (window.apnaJharokhaPhoto) { el.classList.add('leave'); window.apnaJharokhaPhoto(settle); setTimeout(() => el.remove(), 900); return; }
           el.classList.add('enter');
-          setTimeout(() => { if (window.apnaJharokha) window.apnaJharokha(() => hideNav(false)); else jharokha(() => hideNav(false)); el.remove(); }, reduce ? 0 : 420);
+          setTimeout(() => { if (window.apnaJharokha) window.apnaJharokha(settle); else jharokha(settle); el.remove(); }, reduce ? 0 : 420);
         };
         mark.addEventListener('click', (e) => { e.stopPropagation(); go(true); });
         mark.addEventListener('keydown', (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); go(true); } });

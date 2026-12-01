@@ -3,7 +3,9 @@
    turns it off or on, and the choice is remembered across pages. Fades in and out, and resumes where it left off. */
 (() => {
   const MUSIC_SRC = 'audio/tujhe-dekha-trial.mp3';  // TRIAL ONLY, unlicensed: replace before the domain goes live (see README)
-  const VOL = 0.3;
+  const VOL = 0.3;        // during the entrance: the track's opening plays with the curtains
+  const VOL_BG = 0.12;    // once inside: soft background, so reading the site is not disturbed
+  let level = VOL_BG;
   const store = { get(k) { try { return localStorage.getItem('apna-music-' + k); } catch (e) { return null; } }, set(k, v) { try { localStorage.setItem('apna-music-' + k, v); } catch (e) { /* private */ } } };
   const pos = { get() { try { return parseFloat(sessionStorage.getItem('apna-music-t')) || 0; } catch (e) { return 0; } }, set(v) { try { sessionStorage.setItem('apna-music-t', v); } catch (e) { /* private */ } } };
   const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -21,10 +23,15 @@
   };
   const buttons = () => document.querySelectorAll('.snd');
   const show = (on) => buttons().forEach((b) => { b.setAttribute('aria-pressed', on); b.setAttribute('aria-label', on ? 'Turn music off' : 'Turn music on'); });
-  const start = () => ensure().play().then(() => { playing = true; fade(VOL, reduce ? 200 : 1800); show(true); return true; }).catch(() => false);
+  const start = () => ensure().play().then(() => { playing = true; fade(level, reduce ? 200 : 1800); show(true); return true; }).catch(() => false);
   const stop = () => { playing = false; show(false); if (audio) fade(0, 500, () => audio.pause()); };
   const wanted = () => store.get('off') !== '1';
-  window.apnaMusic = { start: () => { store.set('off', '0'); return start(); }, off: () => { store.set('off', '1'); stop(); } };
+  window.apnaMusic = {
+    start: (entry) => { store.set('off', '0'); if (entry) level = VOL; return start(); },
+    off: () => { store.set('off', '1'); stop(); },
+    // after the entrance: ease down to background level over a few seconds
+    settle: () => { level = VOL_BG; if (playing && audio) fade(VOL_BG, reduce ? 300 : 4000); },
+  };
 
   // the first tap / click / key press anywhere starts the music if the browser blocked it on load
   const kick = (e) => {

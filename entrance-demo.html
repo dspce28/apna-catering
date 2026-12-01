@@ -66,11 +66,11 @@
   const music = () => { try { return document.querySelector('iframe').contentWindow.apnaMusic; } catch (e) { return null; } };
   const enter = () => {
     if (!stage.classList.contains('ready') || stage.classList.contains('pressed')) return;
-    const m = music(); if (m) m.start();     // the site's own player, so the toggle in its menu stays in step
+    const m = music(); if (m) m.start(true);     // the site's own player, so the toggle in its menu stays in step
     stage.classList.add('pressed', 'soft');
     document.querySelectorAll('.jx').forEach((e) => e.remove());
     // the photo entrance shares this background: its wall fades in over the logo, so the logo dissolves into it
-    if (v === 'p' && window.apnaJharokhaPhoto) { run = window.apnaJharokhaPhoto(null); timer = setTimeout(() => stage.classList.add('gone'), 900); return; }
+    if (v === 'p' && window.apnaJharokhaPhoto) { run = window.apnaJharokhaPhoto(() => { const mm = music(); if (mm && mm.settle) mm.settle(); }); timer = setTimeout(() => stage.classList.add('gone'), 900); return; }
     timer = setTimeout(() => {
       stage.classList.add('gone');
       if (v === '3' && window.apnaJharokha3D) run = window.apnaJharokha3D(null); else if (v !== '1') run = window.apnaJharokha2(null); else window.apnaJharokha(null);
