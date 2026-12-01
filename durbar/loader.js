@@ -19,7 +19,13 @@
     if (!imgs.length) return 0.5;
     return Math.min(0.95, imgs.filter((i) => i.complete).length / imgs.length);
   };
+  // the photo-real jharokha entrance is fetched only when the loader actually plays (first visit of the session)
+  const loadEntrance = () => {
+    if (document.querySelector('script[data-jx]')) return;
+    const s = document.createElement('script'); s.type = 'module'; s.src = 'jharokha-photo.js'; s.dataset.jx = '1'; document.head.appendChild(s);
+  };
   const play = (slow, targetFn, docFn) => {
+    loadEntrance();
     document.querySelectorAll('.ld').forEach((e) => e.remove());
     const ls = slow ? 3 : 1, el = make(); el.style.setProperty('--ls', ls); document.body.appendChild(el);
     const fill = el.querySelector('.fill'), bar = el.querySelector('.ld-bar i'), pc = el.querySelector('.ld-pc'), mark = el.querySelector('.ld-mark');
@@ -91,6 +97,8 @@
         const go = (withSound) => {
           if (went) return; went = true;
           const m = window.apnaMusic; if (m) { if (withSound) m.start(); else m.off(); }
+          // photo-real entrance: its wall (the same background as this loader) fades in over the logo, so the logo dissolves into it
+          if (window.apnaJharokhaPhoto) { el.classList.add('leave'); window.apnaJharokhaPhoto(() => hideNav(false)); setTimeout(() => el.remove(), 900); return; }
           el.classList.add('enter');
           setTimeout(() => { if (window.apnaJharokha) window.apnaJharokha(() => hideNav(false)); else jharokha(() => hideNav(false)); el.remove(); }, reduce ? 0 : 420);
         };

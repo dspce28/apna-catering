@@ -107,3 +107,5 @@
 .jx-petal3{position:absolute;margin:0;background-size:1200% 100%;will-change:transform,opacity;filter:drop-shadow(0 3px 3px rgba(30,0,8,.35))}
 .jx-petal3.near{filter:blur(1.2px) drop-shadow(0 4px 4px rgba(30,0,8,.3))}
 .jxp-focus{position:absolute;z-index:0}
+.ld.leave .ld-mark{animation:none;transition:opacity .7s ease,transform .9s ease;opacity:0;transform:scale(1.06)}
+.ld.leave .ld-name,.ld.leave .ld-bar,.ld.leave .ld-pc,.ld.leave .ld-quiet{opacity:0;transition:opacity .4s}
