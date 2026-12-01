@@ -41,9 +41,9 @@
 .snd[aria-pressed=false] .snd-bars{position:relative}
 .snd[aria-pressed=false] .snd-bars::after{content:"";position:absolute;left:-3px;right:-3px;top:50%;height:1.5px;background:currentColor;transform:rotate(-35deg)}
 @keyframes snd-eq{0%,100%{height:3px}50%{height:14px}}
-@media (max-width:900px){.snd{width:44px;height:44px;margin-left:auto;margin-right:6px}}
+@media (max-width:1260px){.snd{width:44px;height:44px;margin-left:auto;margin-right:6px}}
 @media (prefers-reduced-motion:reduce){.snd[aria-pressed=true] .snd-bars i{animation:none;height:9px}}
-@media (min-width:961px){.nav-links{flex:1;justify-content:center}.nav .snd{margin-right:0}}
+@media (min-width:1261px){.nav-links{flex:1;justify-content:center}.nav .snd{margin-right:0}}
 
 /* the entrance at the end of the loader */
 .ld-enter{display:grid;justify-items:center;gap:12px;margin-top:22px;opacity:0;transform:translateY(8px);animation:ld-enter .6s ease forwards}
