@@ -30,6 +30,8 @@
   .hint{margin:0;font-size:11px;font-weight:600;letter-spacing:.3em;text-transform:uppercase;color:#f0d28e;opacity:0;transform:translateY(6px);transition:opacity .6s,transform .6s}
   .stage.ready .hint{opacity:1;transform:none}
   .stage.pressed .hint{opacity:0}
+  .stage.soft .logo{animation:none;transition:opacity .7s ease,transform .9s ease;opacity:0;transform:scale(1.06)}
+  .stage.soft.gone{transition:none}
   .pick{position:fixed;left:50%;bottom:18px;z-index:10050;translate:-50% 0;display:flex;gap:4px;padding:5px;border-radius:99px;background:rgba(20,3,7,.9);box-shadow:0 0 0 1px rgba(212,168,90,.45),0 14px 30px -10px #000}
   .pick button{min-height:44px;padding:0 16px;border:0;border-radius:99px;background:none;color:#e9cf94;font:600 11px/1 Manrope,sans-serif;letter-spacing:.14em;text-transform:uppercase;cursor:pointer;white-space:nowrap}
   .pick button[aria-pressed=true]{background:#d4a85a;color:#2a050c}
@@ -65,17 +67,19 @@
   const enter = () => {
     if (!stage.classList.contains('ready') || stage.classList.contains('pressed')) return;
     const m = music(); if (m) m.start();     // the site's own player, so the toggle in its menu stays in step
-    stage.classList.add('pressed');
+    stage.classList.add('pressed', 'soft');
+    document.querySelectorAll('.jx').forEach((e) => e.remove());
+    // the photo entrance shares this background: its wall fades in over the logo, so the logo dissolves into it
+    if (v === 'p' && window.apnaJharokhaPhoto) { run = window.apnaJharokhaPhoto(null); timer = setTimeout(() => stage.classList.add('gone'), 900); return; }
     timer = setTimeout(() => {
       stage.classList.add('gone');
-      document.querySelectorAll('.jx').forEach((e) => e.remove());
-      if (v === 'p' && window.apnaJharokhaPhoto) run = window.apnaJharokhaPhoto(null); else if (v === '3' && window.apnaJharokha3D) run = window.apnaJharokha3D(null); else if (v !== '1') run = window.apnaJharokha2(null); else window.apnaJharokha(null);
+      if (v === '3' && window.apnaJharokha3D) run = window.apnaJharokha3D(null); else if (v !== '1') run = window.apnaJharokha2(null); else window.apnaJharokha(null);
     }, 420);
   };
   const reset = () => {
     clearTimeout(timer); if (run) run.stop(); run = null;
     document.querySelectorAll('.jx, .jx-petal').forEach((e) => e.remove());
-    stage.classList.remove('ready', 'pressed', 'gone');
+    stage.classList.remove('ready', 'pressed', 'gone', 'soft');
     const f = stage.querySelector('.fill'); f.style.animation = 'none'; void f.offsetWidth; f.style.animation = '';
     timer = setTimeout(() => stage.classList.add('ready'), 1800);
   };

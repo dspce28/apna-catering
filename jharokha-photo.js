@@ -70,9 +70,9 @@ const curtains2D = (host, curtainImg) => {
 
 window.apnaJharokhaPhoto = (onDone, opts = {}) => {
   const ov = document.createElement('div'); ov.className = 'jx jxp'; (opts.parent || document.body).appendChild(ov);
-  ov.innerHTML = `<i class="jxp-wall"></i><i class="jxp-spot"></i><div class="jxp-stage"><i class="jxp-back"></i><div class="jxp-cur"></div>
+  ov.innerHTML = `<i class="jxp-wall"></i><i class="jxp-focus"></i><i class="jxp-spot"></i><div class="jxp-stage"><i class="jxp-back"></i><div class="jxp-cur"></div>
     <img class="jxp-pel" alt=""><img class="jxp-frame" alt=""><i class="jxp-light"></i>${IMG.diyas.map(() => '<i class="jxp-diya"></i>').join('')}</div>`;
-  const spot = ov.querySelector('.jxp-spot'), $ = (s) => ov.querySelector(s), stage = $('.jxp-stage'), wall = $('.jxp-wall'), back = $('.jxp-back'), light = $('.jxp-light'), cur = $('.jxp-cur'), pel = $('.jxp-pel'), frame = $('.jxp-frame');
+  const spot = ov.querySelector('.jxp-spot'), focus = ov.querySelector('.jxp-focus'), $ = (s) => ov.querySelector(s), stage = $('.jxp-stage'), wall = $('.jxp-wall'), back = $('.jxp-back'), light = $('.jxp-light'), cur = $('.jxp-cur'), pel = $('.jxp-pel'), frame = $('.jxp-frame');
   const diyas = [...ov.querySelectorAll('.jxp-diya')];
   let stopped = false, raf = 0, curt = null;
   const W = IMG.win, wx = (W.x1 / IMG.w) * 100, wy = (W.y1 / IMG.h) * 100, ww = ((W.x2 - W.x1) / IMG.w) * 100, wh = ((W.y2 - W.y1) / IMG.h) * 100;
@@ -80,23 +80,32 @@ window.apnaJharokhaPhoto = (onDone, opts = {}) => {
   Object.assign(cur.style, { left: wx - 1 + '%', top: wy - 1 + '%', width: ww + 2 + '%', height: wh + 2 + '%' });
   Object.assign(back.style, { left: wx + '%', top: wy + '%', width: ww + '%', height: wh + '%' });
   Object.assign(light.style, { left: wx - ww * 0.3 + '%', top: wy - wh * 0.15 + '%', width: ww * 1.6 + '%', height: wh * 1.3 + '%' });
-  Object.assign(pel.style, { left: wx - 1.5 + '%', top: (582 / IMG.h) * 100 + '%', width: ww + 3 + '%' });   // hung at the arch's spring line
+  // the swag valance hangs across the top of the opening, its ends tucked behind the carved arch, as a real one would
+  Object.assign(pel.style, { left: wx + ww / 2 - ww * 0.78 + '%', top: wy - 0.6 + '%', width: ww * 1.56 + '%' });
   diyas.forEach((d, i) => Object.assign(d.style, { left: (IMG.diyas[i][0] / IMG.w) * 100 + '%', top: (IMG.diyas[i][1] / IMG.h) * 100 + '%' }));
   stage.style.transformOrigin = `${wx + ww / 2}% ${wy + wh / 2}%`;
   const layout = () => {
-    const h = Math.min(innerHeight * 0.9, (innerWidth * 0.96 * IMG.h) / IMG.w), w = (h * IMG.w) / IMG.h;
-    Object.assign(stage.style, { width: w + 'px', height: h + 'px', left: (innerWidth - w) / 2 + 'px', top: (innerHeight - h) / 2 + 'px' });
+    // wide screens: bring the jharokha closer, so the window and its curtains hold the eye (the domes stay in view)
+    const A = innerWidth / innerHeight, zoom = lerp(0.9, 1.2, clamp((A - 1.3) / 0.5));
+    const h = Math.min(innerHeight * zoom, (innerWidth * 0.96 * IMG.h) / IMG.w), w = (h * IMG.w) / IMG.h;
+    const top = h > innerHeight * 0.92 ? Math.max(innerHeight * 0.5 - h * 0.53, -h * 0.035) : (innerHeight - h) / 2;
+    Object.assign(stage.style, { width: w + 'px', height: h + 'px', left: (innerWidth - w) / 2 + 'px', top: top + 'px' });
     // carry the photo's warm spotlight (upper left) out onto the wall, so the picture has no visible edge
-    Object.assign(spot.style, { width: w * 1.1 + 'px', height: w * 0.9 + 'px', left: (innerWidth - w) / 2 + w * 0.12 - w * 0.55 + 'px', top: (innerHeight - h) / 2 + h * 0.07 - w * 0.45 + 'px' });
+    Object.assign(spot.style, { width: w * 1.1 + 'px', height: w * 0.9 + 'px', left: (innerWidth - w) / 2 + w * 0.2 - w * 0.55 + 'px', top: top + h * 0.16 - w * 0.45 + 'px' });
     if (curt) { const r = cur.getBoundingClientRect(); curt.size(Math.max(2, r.width / (parseFloat(stage.dataset.k) || 1)), Math.max(2, r.height / (parseFloat(stage.dataset.k) || 1))); }
     return { w, h };
   };
   const cleanup = () => { stopped = true; cancelAnimationFrame(raf); removeEventListener('resize', layout); if (curt) curt.dispose(); ov.remove(); };
-  const petal = () => {
-    const p = document.createElement('i'); p.className = 'jx-petal'; p.style.left = (38 + Math.random() * 24) + '%'; p.style.top = (34 + Math.random() * 10) + '%';
-    p.style.backgroundPosition = ((Math.random() * 12 | 0) / 11 * 100) + '% 0'; ov.appendChild(p);
-    p.animate([{ transform: 'translate(0,0) rotate(0deg) scale(.7)', opacity: 0 }, { opacity: 1, offset: .12 }, { transform: `translate(${(Math.random() - .5) * 320}px, ${innerHeight * .7}px) rotate(${Math.random() * 640 - 320}deg) scale(1)`, opacity: 0 }],
-      { duration: 2800 + Math.random() * 1800, easing: 'cubic-bezier(.3,.5,.4,1)', fill: 'forwards' }).onfinish = () => p.remove();
+  const petal = (i) => {
+    const r = back.getBoundingClientRect(), near = Math.random() < 0.22, size = near ? 30 + Math.random() * 12 : 15 + Math.random() * 13;
+    const p = document.createElement('i'); p.className = 'jx-petal jx-petal3' + (near ? ' near' : '');
+    const x0 = r.left + r.width * (0.08 + Math.random() * 0.84), y0 = r.top + r.height * (0.02 + Math.random() * 0.2);
+    Object.assign(p.style, { left: x0 + 'px', top: y0 + 'px', width: size + 'px', height: size + 'px', backgroundPosition: ((Math.random() * 12 | 0) / 11 * 100) + '% 0' });
+    ov.appendChild(p);
+    const fall = innerHeight - y0 + 60, drift = (Math.random() - 0.5) * 260, sway = 24 + Math.random() * 40, spin = 260 + Math.random() * 520, ax = Math.random().toFixed(2), ay = (0.4 + Math.random() * 0.6).toFixed(2);
+    const frames = []; for (let k = 0; k <= 6; k++) { const f = k / 6; frames.push({ offset: f, opacity: f === 0 ? 0 : f > 0.85 ? (1 - f) / 0.15 : 1,
+      transform: `translate(${(drift * f + Math.sin(f * Math.PI * 3 + i) * sway).toFixed(1)}px, ${(fall * f * f * 0.35 + fall * f * 0.65).toFixed(1)}px) rotate3d(${ax}, ${ay}, .3, ${(spin * f).toFixed(0)}deg) scale(${(0.6 + 0.4 * Math.min(1, f * 4)).toFixed(2)})` }); }
+    p.animate(frames, { duration: (near ? 3400 : 4200) + Math.random() * 2200, easing: 'linear', fill: 'forwards' }).onfinish = () => p.remove();
   };
   const mote = () => {
     const p = document.createElement('i'); p.className = 'jx-dust'; p.style.left = (44 + Math.random() * 12) + '%'; p.style.top = (40 + Math.random() * 26) + '%'; ov.appendChild(p);
@@ -110,7 +119,7 @@ window.apnaJharokhaPhoto = (onDone, opts = {}) => {
     curt = webgl() ? curtainsGL(cur, ci) : curtains2D(cur, ci);
     layout(); addEventListener('resize', layout);
     const S = reduce ? 0.15 : (opts.speed || 1);
-    const T = { appear: 1400 * S, hold: 600 * S, lift: 2400 * S, push: 2200 * S };
+    const T = { appear: 1400 * S, hold: 850 * S, lift: 2400 * S, push: 2300 * S };
     const end = T.appear + T.hold + T.lift + T.push;
     let t0 = 0, petals = false, dust = false;
     const tick = (now) => {
@@ -118,8 +127,8 @@ window.apnaJharokhaPhoto = (onDone, opts = {}) => {
       if (!t0) t0 = now;
       const e = opts.at != null ? opts.at : now - t0, t = e / 1000;
       // 1. the jharokha comes out of the dark
-      const a = easeOut(clamp(e / T.appear)), l0 = clamp((e - T.appear - T.hold - T.lift) / T.push);
-      stage.style.opacity = a.toFixed(3); spot.style.opacity = (a * (1 - clamp(l0 * 1.2))).toFixed(3);
+      const wa = clamp(e / 700), a = easeOut(clamp((e - 250) / T.appear)), l0 = clamp((e - T.appear - T.hold - T.lift) / T.push);
+      wall.style.opacity = wa.toFixed(3); stage.style.opacity = a.toFixed(3); spot.style.opacity = (a * (1 - clamp(l0 * 1.2))).toFixed(3);
       // 2. the curtains swag aside, the pelmet lifts away, light pours in
       const l = ease(clamp((e - T.appear - T.hold) / T.lift));
       curt.draw(l, t);
@@ -127,7 +136,7 @@ window.apnaJharokhaPhoto = (onDone, opts = {}) => {
       back.style.opacity = (1 - clamp(l * 1.6)).toFixed(3);
       light.style.opacity = (Math.sin(clamp(l * 1.1) * Math.PI) * 0.9).toFixed(3);
       diyas.forEach((d, i) => { d.style.opacity = (0.75 + Math.sin(t * 11 + i * 2) * 0.12 + Math.sin(t * 27 + i) * 0.08).toFixed(3); d.style.transform = `translate(-50%,-50%) scale(${(1 + Math.sin(t * 9 + i) * 0.06).toFixed(3)})`; });
-      if (l > 0.1 && !petals && !reduce) { petals = true; for (let i = 0; i < 26; i++) setTimeout(petal, i * 85); }
+      if (l > 0.08 && !petals && !reduce) { petals = true; for (let i = 0; i < 34; i++) setTimeout(() => petal(i), i * 95 + Math.random() * 60); }
       if (l > 0.25 && !dust && !reduce) { dust = true; for (let i = 0; i < 30; i++) setTimeout(mote, i * 60); }
       // 3. the view moves forward through the window (the wall behind moves less: depth)
       const p = ease(clamp((e - T.appear - T.hold - T.lift) / T.push));
@@ -135,6 +144,11 @@ window.apnaJharokhaPhoto = (onDone, opts = {}) => {
       const kEnd = Math.max(innerWidth / winW, innerHeight / winH) * 1.15;
       const k = lerp(0.97 + 0.03 * a, kEnd, p * p);
       stage.dataset.k = k; stage.style.transform = `scale(${k.toFixed(4)})`;
+      if (p > 0 && !frame.dataset.lite) { frame.dataset.lite = 1; frame.style.filter = 'none'; }   // the shadow is costly while zooming, and leaves the view anyway
+      // the focus layer sits outside the scaled stage (a backdrop blur only sees the page from there), over the window
+      const fr = back.getBoundingClientRect(); Object.assign(focus.style, { left: fr.left + 'px', top: fr.top + 'px', width: fr.width + 'px', height: fr.height + 'px' });
+      const blur = 12 * Math.pow(1 - p, 1.6);
+      focus.style.backdropFilter = focus.style.webkitBackdropFilter = blur > 0.05 ? `blur(${blur.toFixed(2)}px) brightness(${(1 + 0.08 * (1 - p)).toFixed(3)})` : 'none';
       // the wall gets a hole where the window is once the curtains start to move, so the website shows through
       if (l > 0) {
         const b = back.getBoundingClientRect(), m = 'linear-gradient(#000,#000)';

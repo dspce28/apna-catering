@@ -90,12 +90,11 @@
 .jx3-bg{position:absolute;inset:0;background:radial-gradient(60% 55% at 50% 50%,#4a0b18,#2c050e 62%,#1c030a)}
 /* ---- photographic jharokha entrance ---- */
 .jxp{background:none}
-.jxp-wall{position:absolute;inset:0;background:radial-gradient(ellipse 60% 70% at 50% 50%,transparent 45%,rgba(14,3,7,.7)),linear-gradient(90deg,#3e171d,#55242a 32%,#40191f 58%,#2c0e14 82%,#1e080d)}
+.jxp-wall{position:absolute;inset:0;opacity:0;background:radial-gradient(60% 55% at 50% 50%,#4a0b18,#2c050e 62%,#1c030a)}
+.jxp-wall::before{content:"";position:absolute;inset:0;opacity:.06;background:url(img/brocade.webp) center/520px;mix-blend-mode:screen}
 .jxp-stage{position:absolute;will-change:transform,opacity;opacity:0}
 .jxp-stage>*{position:absolute}
-.jxp-frame{left:0;top:0;width:100%;height:100%;
-  -webkit-mask:linear-gradient(90deg,transparent,#000 5%,#000 95%,transparent),linear-gradient(transparent,#000 9%,#000 91%,transparent);-webkit-mask-composite:source-in;
-  mask:linear-gradient(90deg,transparent,#000 5%,#000 95%,transparent),linear-gradient(transparent,#000 9%,#000 91%,transparent);mask-composite:intersect}
+.jxp-frame{left:0;top:0;width:100%;height:100%;filter:drop-shadow(10px 16px 18px rgba(8,0,3,.6)) drop-shadow(0 0 1px rgba(8,0,3,.4))}
 .jxp-back{background:#24080e}
 .jxp-cur canvas{width:100%;height:100%;display:block}
 .jxp-pel{height:auto;filter:drop-shadow(0 6px 8px rgba(20,0,6,.5))}
@@ -103,4 +102,8 @@
 .jxp-diya{width:7%;aspect-ratio:1;border-radius:50%;background:radial-gradient(circle,rgba(255,222,150,.85),rgba(255,160,60,.3) 38%,transparent 70%);mix-blend-mode:screen;transform:translate(-50%,-50%)}
 .jxp-c2d{position:absolute;top:0;left:0;width:53%;height:100%;object-fit:cover;object-position:left top;transform-origin:0 0}
 .jxp-c2d.r{left:auto;right:0;transform-origin:100% 0}
-.jxp-spot{position:absolute;border-radius:50%;background:radial-gradient(closest-side,rgba(190,96,58,.62),rgba(150,62,46,.28) 50%,transparent);opacity:0;pointer-events:none}
+.jxp-spot{position:absolute;border-radius:50%;background:radial-gradient(closest-side,rgba(255,170,100,.16),rgba(255,140,80,.06) 55%,transparent);opacity:0;pointer-events:none}
+.jxp-focus{pointer-events:none}
+.jx-petal3{position:absolute;margin:0;background-size:1200% 100%;will-change:transform,opacity;filter:drop-shadow(0 3px 3px rgba(30,0,8,.35))}
+.jx-petal3.near{filter:blur(1.2px) drop-shadow(0 4px 4px rgba(30,0,8,.3))}
+.jxp-focus{position:absolute;z-index:0}
