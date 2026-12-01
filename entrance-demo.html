@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Royal entrance — Apna Catering</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="loader.css">
+<style>
+  html,body{margin:0;height:100%;background:#2a050c;overflow:hidden;font-family:Manrope,system-ui,sans-serif}
+  iframe{position:fixed;inset:0;width:100%;height:100%;border:0}
+  .stage{position:fixed;inset:0;z-index:50;display:grid;place-items:center;background:radial-gradient(60% 55% at 50% 48%,#4a0b18,#2c050e 62%,#1c030a)}
+  .stage::before{content:"";position:absolute;inset:0;opacity:.06;background:url(img/brocade.webp) center/520px;mix-blend-mode:screen}
+  .stage.gone{opacity:0;pointer-events:none;transition:opacity .4s ease .1s}
+  .logo-wrap{position:relative;display:grid;justify-items:center;gap:22px}
+  .logo{position:relative;width:clamp(120px,14vw,160px);aspect-ratio:1;padding:0;border:0;background:none;cursor:pointer;border-radius:50%}
+  .logo i{position:absolute;inset:0;background:url(img/logo-mark.png) center/contain no-repeat}
+  .logo .dim{filter:grayscale(1) brightness(.32)}
+  .logo .fill{clip-path:inset(100% 0 0 0);animation:fill 1.5s cubic-bezier(.4,0,.2,1) .2s forwards}
+  @keyframes fill{to{clip-path:inset(0 0 0 0)}}
+  .logo::after{content:"";position:absolute;inset:-14%;border-radius:50%;opacity:0}
+  .stage.ready .logo::after{opacity:1;animation:ring 2.2s ease-out infinite}
+  @keyframes ring{0%{box-shadow:0 0 0 0 rgba(240,210,142,.55)}100%{box-shadow:0 0 0 26px rgba(240,210,142,0)}}
+  .stage.ready .logo{animation:breathe 2.2s ease-in-out infinite}
+  @keyframes breathe{50%{transform:scale(1.04)}}
+  .stage.pressed .logo{animation:press .45s cubic-bezier(.2,.8,.2,1) forwards}
+  @keyframes press{40%{transform:scale(.9)}100%{transform:scale(1.2);opacity:0}}
+  .hint{margin:0;font-size:11px;font-weight:600;letter-spacing:.3em;text-transform:uppercase;color:#f0d28e;opacity:0;transform:translateY(6px);transition:opacity .6s,transform .6s}
+  .stage.ready .hint{opacity:1;transform:none}
+  .stage.pressed .hint{opacity:0}
+  .pick{position:fixed;left:50%;bottom:18px;z-index:10050;translate:-50% 0;display:flex;gap:4px;padding:5px;border-radius:99px;background:rgba(20,3,7,.9);box-shadow:0 0 0 1px rgba(212,168,90,.45),0 14px 30px -10px #000}
+  .pick button{min-height:44px;padding:0 16px;border:0;border-radius:99px;background:none;color:#e9cf94;font:600 11px/1 Manrope,sans-serif;letter-spacing:.14em;text-transform:uppercase;cursor:pointer;white-space:nowrap}
+  .pick button[aria-pressed=true]{background:#d4a85a;color:#2a050c}
+  .pick .rp{color:#f6ead2}
+  @media (max-width:520px){.pick button{padding:0 11px;letter-spacing:.06em}}
+</style>
+<script>try { sessionStorage.setItem('apna-ld', '1'); } catch (e) {}</script>
+</head>
+<body>
+<iframe src="index.html" title="The website behind the entrance"></iframe>
+<div class="stage" id="stage">
+  <div class="logo-wrap">
+    <button type="button" class="logo" aria-label="Enter the website"><i class="dim"></i><i class="fill"></i></button>
+    <p class="hint">Click on the logo to enter</p>
+  </div>
+</div>
+<div class="pick" role="group" aria-label="Choose a version">
+  <button type="button" data-v="2" aria-pressed="true">Refined</button>
+  <button type="button" data-v="1" aria-pressed="false">Current</button>
+  <button type="button" class="rp">↻ Replay</button>
+</div>
+<script src="jharokha.js"></script>
+<script src="jharokha2.js"></script>
+<script>
+(() => {
+  const stage = document.getElementById('stage');
+  let v = '2', run = null, timer = 0;
+  const music = () => { try { return document.querySelector('iframe').contentWindow.apnaMusic; } catch (e) { return null; } };
+  const enter = () => {
+    if (!stage.classList.contains('ready') || stage.classList.contains('pressed')) return;
+    const m = music(); if (m) m.start();     // the site's own player, so the toggle in its menu stays in step
+    stage.classList.add('pressed');
+    timer = setTimeout(() => {
+      stage.classList.add('gone');
+      document.querySelectorAll('.jx').forEach((e) => e.remove());
+      if (v === '2') run = window.apnaJharokha2(null); else window.apnaJharokha(null);
+    }, 420);
+  };
+  const reset = () => {
+    clearTimeout(timer); if (run) run.stop(); run = null;
+    document.querySelectorAll('.jx, .jx-petal').forEach((e) => e.remove());
+    stage.classList.remove('ready', 'pressed', 'gone');
+    const f = stage.querySelector('.fill'); f.style.animation = 'none'; void f.offsetWidth; f.style.animation = '';
+    timer = setTimeout(() => stage.classList.add('ready'), 1800);
+  };
+  stage.querySelector('.logo').addEventListener('click', enter);
+  document.querySelectorAll('.pick [data-v]').forEach((b) => b.addEventListener('click', () => {
+    v = b.dataset.v; document.querySelectorAll('.pick [data-v]').forEach((x) => x.setAttribute('aria-pressed', x === b)); reset();
+  }));
+  document.querySelector('.pick .rp').addEventListener('click', reset);
+  timer = setTimeout(() => stage.classList.add('ready'), 1800);
+})();
+</script>
+</body>
+</html>
