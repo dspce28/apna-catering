@@ -32,3 +32,6 @@ AI image prompts: `docs/ai-image-prompts.md`.
    - `CNAME` for `www` → `92a3dc17f45ecf46.vercel-dns-017.com`
    - **Do not touch the MX records** (`mx00/mx01.ionos.co.uk`): they carry the email.
    Vercel issues the SSL certificate automatically once the records resolve (minutes to a few hours).
+3. **Background music:** the main site uses an original track (`audio/option-1.mp3`). The preview project `apna-catering-polish`
+   plays an unlicensed trial recording (`polish/audio/trial-preview-only.mp3`) for client approval only. Never copy it into `durbar/`,
+   and pause or delete the `apna-catering-polish` project before launch.
