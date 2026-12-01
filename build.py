@@ -1102,7 +1102,7 @@ if __name__ == "__main__":
         print("wrote", os.path.join(OUT, fn))
     if THEME == "b":
         # a self-contained folder: its own copies of the code and only the images it uses
-        for f in ("site.css", "site.js", "durbar.css", "durbar.js", "thali-new.css", "thali-new.js", "hall.css", "hall.js", "loader.css", "loader.js", "music.js", "jharokha.js", "jharokha2.js", "jharokha3d.js", "menu-builder.css", "menu-builder.js") + (("polish.css", "polish.js") if POLISH else ()):
+        for f in ("site.css", "site.js", "durbar.css", "durbar.js", "thali-new.css", "thali-new.js", "hall.css", "hall.js", "loader.css", "loader.js", "music.js", "jharokha.js", "jharokha2.js", "jharokha3d.js", "jharokha-photo.js", "menu-builder.css", "menu-builder.js") + (("polish.css", "polish.js") if POLISH else ()):
             shutil.copy(f, os.path.join(OUT, f))
         used = set()
         for fn in os.listdir(OUT):
