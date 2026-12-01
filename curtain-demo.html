@@ -142,13 +142,13 @@
 
   const enter = () => {
     if (!stage.classList.contains('ready')) return;
-    music.currentTime = 0; music.volume = 0.3; music.play().catch(() => {});
+    const fm = document.querySelector('iframe').contentWindow.apnaMusic; if (fm) fm.start(); else { music.currentTime = 0; music.volume = 0.3; music.play().catch(() => {}); }
     if (cur) cur.remove(); cur = build[variant]();
     stage.classList.add('pressed'); setTimeout(() => stage.classList.add('gone'), 250);
     setTimeout(() => run[variant](cur), 450);
   };
   const reset = () => {
-    music.pause(); if (cur) cur.remove(); cur = null;
+    music.pause(); try { const fm = document.querySelector('iframe').contentWindow.apnaMusic; if (fm) fm.off(); } catch (e) {} if (cur) cur.remove(); cur = null;
     stage.classList.remove('ready', 'pressed', 'gone');
     const f = stage.querySelector('.fill'); f.style.animation = 'none'; void f.offsetWidth; f.style.animation = '';
     setTimeout(() => stage.classList.add('ready'), 2100);

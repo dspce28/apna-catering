@@ -28,7 +28,7 @@
 
   // the first tap / click / key press anywhere starts the music if the browser blocked it on load
   const kick = (e) => {
-    if (playing || !wanted() || (e && e.target && e.target.closest && e.target.closest('.snd, .ld-quiet'))) return;
+    if (playing || !wanted() || (e && e.target && e.target.closest && e.target.closest('.snd, .ld'))) return;
     start().then((ok) => { if (ok) ['pointerdown', 'keydown', 'touchend'].forEach((ev) => removeEventListener(ev, kick, true)); });
   };
   const init = () => {

@@ -59,3 +59,24 @@
 .ld.gate .ld-bar{opacity:.35}
 .ld.fly .ld-enter{opacity:0;transition:opacity .25s;animation:none}
 @media (prefers-reduced-motion:reduce){.ld-go{animation:none}}
+
+/* ---- click the logo to enter ---- */
+.ld.gate .ld-mark{cursor:pointer;border-radius:50%;animation:ld-breathe 2.2s ease-in-out infinite}
+.ld.gate .ld-mark::after{content:"";position:absolute;inset:-12%;border-radius:50%;animation:ld-ring 2.2s ease-out infinite;pointer-events:none}
+@keyframes ld-breathe{50%{transform:scale(1.05)}}
+@keyframes ld-ring{0%{box-shadow:0 0 0 0 rgba(240,210,142,.55)}100%{box-shadow:0 0 0 24px rgba(240,210,142,0)}}
+.ld.gate .ld-mark:focus-visible{outline:2px solid #f0d28e;outline-offset:8px}
+.ld-pc.ld-hint{color:#f0d28e;letter-spacing:.3em;animation:ld-hintin .6s ease}
+@keyframes ld-hintin{from{opacity:0;transform:translateY(6px)}}
+.ld.gate .ld-bar{opacity:.3}
+.ld .ld-quiet{margin-top:4px}
+.ld.enter .ld-mark{animation:ld-press .45s cubic-bezier(.2,.8,.2,1) forwards}
+@keyframes ld-press{40%{transform:scale(.9)}100%{transform:scale(1.2);opacity:0}}
+.ld.enter .ld-name,.ld.enter .ld-bar,.ld.enter .ld-pc,.ld.enter .ld-quiet{opacity:0;transition:opacity .3s}
+/* ---- the jharokha entrance ---- */
+.jk{position:fixed;inset:0;z-index:9999;pointer-events:none}
+.jk svg{position:absolute;inset:0;width:100%;height:100%;filter:drop-shadow(0 0 6px rgba(255,214,150,.45))}
+.jk.done{opacity:0;transition:opacity .4s}
+.jk-tip{position:absolute;left:0;top:0;width:10px;height:10px;margin:-5px 0 0 -5px;border-radius:50%;background:#fff6dc;box-shadow:0 0 16px 6px rgba(255,214,150,.85),0 0 40px 14px rgba(255,190,110,.35);opacity:0}
+.jk-glow{position:absolute;inset:0;opacity:0;background:radial-gradient(45% 60% at 50% 70%,rgba(255,226,170,.55),rgba(255,200,130,.18) 55%,transparent 80%);mix-blend-mode:screen}
+.jk-spark{position:absolute;width:5px;height:5px;border-radius:50%;background:#ffe9b3;box-shadow:0 0 8px 2px rgba(255,214,150,.9)}

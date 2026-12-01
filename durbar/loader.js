@@ -1,5 +1,5 @@
-/* Loader: the emblem fills with colour from the bottom like a glass, the line and percentage follow the page's
-   real image loading (smoothed), then the emblem flies into the navbar logo and the page appears.
+/* Loader: the emblem fills with colour from the bottom like a glass (the line and percentage follow the page's real
+   image loading), then waits for a click on the logo, which starts the music and opens a jharokha arch onto the site.
    Once per session (or always, with data-always). Tap / scroll / key speeds it to the end. Never longer than ~3s.
    window.apnaLoader.play(slow, targetFn, docFn) replays it (used by the demo page). */
 (() => {
@@ -39,25 +39,65 @@
       mark.animate([{ transform: 'none' }, { transform: `translate(${dx}px, ${dy}px) scale(${s})` }],
         { duration: 750 * ls, easing: 'cubic-bezier(.7,0,.2,1)', fill: 'forwards' }).onfinish = end;
     };
-    // the loader ends on an entrance: tapping it starts the music (the tap is what lets the browser play sound)
+    // the jharokha entrance: a gold sliver rises from the floor and blooms into a palace arch that opens onto the site
+    const W = () => innerWidth, H = () => innerHeight;
+    const ARCH = 'M-50 0 V-58 C-50 -74 -40 -84 -22 -90 C-10 -94 -4 -97 0 -104 C4 -97 10 -94 22 -90 C40 -84 50 -74 50 -58 V0';
+    const jharokha = (whenDone) => {
+      const ov = document.createElement('div'); ov.className = 'jk';
+      ov.innerHTML = `<svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><defs>
+          <mask id="jkm"><rect width="100" height="100" fill="#fff"/><g class="jk-w" transform="translate(50 100) scale(0.012 0)"><path d="${ARCH} Z" fill="#000"/></g></mask>
+          <radialGradient id="jkbg" cx="50%" cy="48%" r="70%"><stop offset="0" stop-color="#4a0b18"/><stop offset=".62" stop-color="#2c050e"/><stop offset="1" stop-color="#1c030a"/></radialGradient></defs>
+        <rect width="100" height="100" fill="url(#jkbg)" mask="url(#jkm)"/>
+        <g class="jk-w" transform="translate(50 100) scale(0.012 0)">
+          <path d="${ARCH}" fill="none" stroke="#f0d28e" stroke-width="1.6" vector-effect="non-scaling-stroke"/>
+          <path d="${ARCH}" fill="none" stroke="#b8873a" stroke-width="0.8" vector-effect="non-scaling-stroke" transform="scale(1.035 1.02)"/>
+        </g></svg><i class="jk-glow"></i><i class="jk-tip"></i>`;
+      document.body.appendChild(ov);
+      const wins = ov.querySelectorAll('.jk-w'), tip = ov.querySelector('.jk-tip'), glow = ov.querySelector('.jk-glow');
+      const ease = (t) => (t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2);
+      const spark = (x, y) => {
+        const p = document.createElement('i'); p.className = 'jk-spark'; p.style.left = x + 'px'; p.style.top = y + 'px'; ov.appendChild(p);
+        p.animate([{ transform: 'translate(-50%,-50%) scale(1)', opacity: 1 }, { transform: `translate(calc(-50% + ${(Math.random() - 0.5) * 60}px), calc(-50% - ${20 + Math.random() * 50}px)) scale(.3)`, opacity: 0 }],
+          { duration: 700 + Math.random() * 500, easing: 'ease-out' }).onfinish = () => p.remove();
+      };
+      const LINE = reduce ? 1 : 850, BLOOM = reduce ? 1 : 1500, t0 = performance.now();
+      let lastSpark = 0;
+      const frame = (t) => {
+        const e = t - t0; let sx, sy;
+        if (e < LINE) {                                              // the sliver rises, with a glowing tip shedding sparks
+          sy = ease(e / LINE); sx = 0.012;
+          const y = H() * (1 - sy * 1.04); tip.style.transform = `translate(${W() / 2}px, ${y}px)`; tip.style.opacity = 1;
+          if (t - lastSpark > 55) { lastSpark = t; spark(W() / 2, y); }
+        } else {                                                     // then it blooms into the arch and opens past the screen
+          const k = ease(Math.min(1, (e - LINE) / BLOOM)); sx = 0.012 + k * 2.4; sy = 1 + k * 1.15;
+          tip.style.opacity = Math.max(0, 1 - k * 4); glow.style.opacity = (Math.sin(Math.min(1, k * 1.25) * Math.PI) * 0.85).toFixed(3);
+        }
+        wins.forEach((w) => w.setAttribute('transform', `translate(50 100) scale(${sx} ${sy})`));
+        if (e < LINE + BLOOM) requestAnimationFrame(frame);
+        else { ov.classList.add('done'); setTimeout(() => ov.remove(), 400); whenDone && whenDone(); }
+      };
+      requestAnimationFrame(frame);
+      return ov;
+    };
+    // the loader ends with "Click on the logo to enter"; that click starts the music (the browser needs a click for sound)
     const finish = () => {
-      hideNav(true); el.querySelector('.shine').classList.add('go');
+      el.querySelector('.shine').classList.add('go');
       setTimeout(() => {
-        pc.textContent = 'Welcome';
-        const box = el.querySelector('.ld-box'), gate = document.createElement('div'); gate.className = 'ld-enter';
-        gate.innerHTML = '<button type="button" class="ld-go">Tap to enter <i>♪ with music</i></button><button type="button" class="ld-quiet">Enter without sound</button>';
-        box.appendChild(gate); el.classList.add('gate');
+        pc.textContent = 'Click on the logo to enter'; pc.classList.add('ld-hint');
+        el.classList.add('gate'); mark.setAttribute('role', 'button'); mark.setAttribute('tabindex', '0'); mark.setAttribute('aria-label', 'Enter the website with music');
+        const quiet = document.createElement('button'); quiet.type = 'button'; quiet.className = 'ld-quiet'; quiet.textContent = 'Enter without sound';
+        el.querySelector('.ld-box').appendChild(quiet);
         let went = false;
         const go = (withSound) => {
           if (went) return; went = true;
-          const m = window.apnaMusic;
-          if (m) { if (withSound) m.start(); else m.off(); }
-          fly();
+          const m = window.apnaMusic; if (m) { if (withSound) m.start(); else m.off(); }
+          el.classList.add('enter');
+          setTimeout(() => { jharokha(() => hideNav(false)); el.remove(); }, reduce ? 0 : 380);
         };
-        gate.querySelector('.ld-quiet').addEventListener('click', (e) => { e.stopPropagation(); go(false); });
-        el.addEventListener('click', (e) => { if (!e.target.closest('.ld-quiet')) go(true); });
-        addEventListener('keydown', (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); go(true); } }, { once: true });
-        setTimeout(() => gate.querySelector('.ld-go').focus({ preventScroll: true }), 50);
+        mark.addEventListener('click', (e) => { e.stopPropagation(); go(true); });
+        mark.addEventListener('keydown', (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); go(true); } });
+        quiet.addEventListener('click', (e) => { e.stopPropagation(); go(false); });
+        setTimeout(() => mark.focus({ preventScroll: true }), 60);
       }, 420 * ls);
     };
     const tick = (t) => {
