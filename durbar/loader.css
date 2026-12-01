@@ -80,3 +80,7 @@
 .jk-tip{position:absolute;left:0;top:0;width:10px;height:10px;margin:-5px 0 0 -5px;border-radius:50%;background:#fff6dc;box-shadow:0 0 16px 6px rgba(255,214,150,.85),0 0 40px 14px rgba(255,190,110,.35);opacity:0}
 .jk-glow{position:absolute;inset:0;opacity:0;background:radial-gradient(45% 60% at 50% 70%,rgba(255,226,170,.55),rgba(255,200,130,.18) 55%,transparent 80%);mix-blend-mode:screen}
 .jk-spark{position:absolute;width:5px;height:5px;border-radius:50%;background:#ffe9b3;box-shadow:0 0 8px 2px rgba(255,214,150,.9)}
+/* ---- royal jharokha entrance ---- */
+.jx{position:fixed;inset:0;z-index:9999;pointer-events:none;overflow:hidden}
+.jx svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible;filter:drop-shadow(0 30px 40px rgba(10,0,3,.5))}
+.jx-petal{position:absolute;top:22%;width:26px;height:26px;background:url(img/petals.webp) 0 0/1200% 100% no-repeat;filter:drop-shadow(0 3px 3px rgba(30,0,6,.4))}

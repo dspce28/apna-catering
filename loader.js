@@ -92,7 +92,7 @@
           if (went) return; went = true;
           const m = window.apnaMusic; if (m) { if (withSound) m.start(); else m.off(); }
           el.classList.add('enter');
-          setTimeout(() => { jharokha(() => hideNav(false)); el.remove(); }, reduce ? 0 : 380);
+          setTimeout(() => { if (window.apnaJharokha) window.apnaJharokha(() => hideNav(false)); else jharokha(() => hideNav(false)); el.remove(); }, reduce ? 0 : 420);
         };
         mark.addEventListener('click', (e) => { e.stopPropagation(); go(true); });
         mark.addEventListener('keydown', (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); go(true); } });

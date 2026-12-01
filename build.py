@@ -144,7 +144,7 @@ def footer():
 
 
 def page(active, title, desc, body, preload=""):
-    return (head(title, desc, preload) + f'<body{" class=\"polish\"" if POLISH else ""}>\n<script src="loader.js"></script><script src="music.js"></script>\n{nav(active)}<main>\n{body}\n</main>\n{footer()}{B_SPINE if THEME == "b" else ""}'
+    return (head(title, desc, preload) + f'<body{" class=\"polish\"" if POLISH else ""}>\n<script src="jharokha.js"></script><script src="loader.js"></script><script src="music.js"></script>\n{nav(active)}<main>\n{body}\n</main>\n{footer()}{B_SPINE if THEME == "b" else ""}'
             '<script src="site.js" defer></script>' + ('<script src="durbar.js" defer></script>' if THEME == "b" else '') + ('<script src="polish.js" defer></script>' if POLISH else '') + '\n</body>\n</html>\n')
 
 
@@ -1102,7 +1102,7 @@ if __name__ == "__main__":
         print("wrote", os.path.join(OUT, fn))
     if THEME == "b":
         # a self-contained folder: its own copies of the code and only the images it uses
-        for f in ("site.css", "site.js", "durbar.css", "durbar.js", "thali-new.css", "thali-new.js", "hall.css", "hall.js", "loader.css", "loader.js", "music.js", "menu-builder.css", "menu-builder.js") + (("polish.css", "polish.js") if POLISH else ()):
+        for f in ("site.css", "site.js", "durbar.css", "durbar.js", "thali-new.css", "thali-new.js", "hall.css", "hall.js", "loader.css", "loader.js", "music.js", "jharokha.js", "menu-builder.css", "menu-builder.js") + (("polish.css", "polish.js") if POLISH else ()):
             shutil.copy(f, os.path.join(OUT, f))
         used = set()
         for fn in os.listdir(OUT):
