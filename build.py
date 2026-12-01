@@ -1129,10 +1129,6 @@ if __name__ == "__main__":
             shutil.copytree("audio", os.path.join(OUT, "audio"), dirs_exist_ok=True)
         if os.path.isdir("vendor"):
             shutil.copytree("vendor", os.path.join(OUT, "vendor"), dirs_exist_ok=True)
-        if os.path.exists("entrance-demo.html"):
-            shutil.copy("entrance-demo.html", os.path.join(OUT, "entrance-demo.html"))
-        if os.path.exists("curtain-demo.html"):
-            shutil.copy("curtain-demo.html", os.path.join(OUT, "curtain-demo.html"))
         if os.path.exists("music-demo.html"):
             shutil.copy("music-demo.html", os.path.join(OUT, "music-demo.html"))
         if OUT != "durbar" and os.path.exists("durbar/vercel.json"):
