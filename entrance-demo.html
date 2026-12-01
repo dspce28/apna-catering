@@ -47,16 +47,18 @@
   </div>
 </div>
 <div class="pick" role="group" aria-label="Choose a version">
-  <button type="button" data-v="2" aria-pressed="true">Refined</button>
+  <button type="button" data-v="3" aria-pressed="true">3D</button>
+  <button type="button" data-v="2" aria-pressed="false">Refined</button>
   <button type="button" data-v="1" aria-pressed="false">Current</button>
   <button type="button" class="rp">↻ Replay</button>
 </div>
 <script src="jharokha.js"></script>
 <script src="jharokha2.js"></script>
+<script type="module" src="jharokha3d.js"></script>
 <script>
 (() => {
   const stage = document.getElementById('stage');
-  let v = '2', run = null, timer = 0;
+  let v = '3', run = null, timer = 0;
   const music = () => { try { return document.querySelector('iframe').contentWindow.apnaMusic; } catch (e) { return null; } };
   const enter = () => {
     if (!stage.classList.contains('ready') || stage.classList.contains('pressed')) return;
@@ -65,7 +67,7 @@
     timer = setTimeout(() => {
       stage.classList.add('gone');
       document.querySelectorAll('.jx').forEach((e) => e.remove());
-      if (v === '2') run = window.apnaJharokha2(null); else window.apnaJharokha(null);
+      if (v === '3' && window.apnaJharokha3D) run = window.apnaJharokha3D(null); else if (v !== '1') run = window.apnaJharokha2(null); else window.apnaJharokha(null);
     }, 420);
   };
   const reset = () => {
