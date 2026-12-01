@@ -44,3 +44,18 @@
 @media (max-width:900px){.snd{width:44px;height:44px;margin-left:auto;margin-right:6px}}
 @media (prefers-reduced-motion:reduce){.snd[aria-pressed=true] .snd-bars i{animation:none;height:9px}}
 @media (min-width:961px){.nav-links{flex:1;justify-content:center}.nav .snd{margin-right:0}}
+
+/* the entrance at the end of the loader */
+.ld-enter{display:grid;justify-items:center;gap:12px;margin-top:22px;opacity:0;transform:translateY(8px);animation:ld-enter .6s ease forwards}
+@keyframes ld-enter{to{opacity:1;transform:none}}
+.ld-go{display:inline-flex;align-items:center;gap:10px;min-height:48px;padding:14px 28px;border-radius:99px;cursor:pointer;
+  font:600 12px/1 Manrope,system-ui,sans-serif;letter-spacing:.2em;text-transform:uppercase;color:#2a050c;background:linear-gradient(135deg,#f1d79c,#d4a85a 55%,#9c7330);
+  box-shadow:0 14px 30px -12px rgba(0,0,0,.6),0 0 0 0 rgba(240,210,142,.6);animation:ld-pulse 2.2s ease-out infinite}
+.ld-go i{font-style:normal;letter-spacing:.12em;opacity:.75}
+@keyframes ld-pulse{0%{box-shadow:0 14px 30px -12px rgba(0,0,0,.6),0 0 0 0 rgba(240,210,142,.55)}70%,100%{box-shadow:0 14px 30px -12px rgba(0,0,0,.6),0 0 0 18px rgba(240,210,142,0)}}
+.ld-quiet{padding:10px 14px;font:600 10.5px/1 Manrope,system-ui,sans-serif;letter-spacing:.2em;text-transform:uppercase;color:rgba(233,207,148,.7);cursor:pointer;background:none}
+.ld-quiet:hover{color:#f0d28e}
+.ld.gate{cursor:pointer}
+.ld.gate .ld-bar{opacity:.35}
+.ld.fly .ld-enter{opacity:0;transition:opacity .25s;animation:none}
+@media (prefers-reduced-motion:reduce){.ld-go{animation:none}}

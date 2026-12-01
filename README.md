@@ -35,3 +35,7 @@ AI image prompts: `docs/ai-image-prompts.md`.
 3. **Background music:** the main site uses an original track (`audio/option-1.mp3`). The preview project `apna-catering-polish`
    plays an unlicensed trial recording (`polish/audio/trial-preview-only.mp3`) for client approval only. Never copy it into `durbar/`,
    and pause or delete the `apna-catering-polish` project before launch.
+
+> **BEFORE THE DOMAIN GOES LIVE:** the main site plays `audio/tujhe-dekha-trial.mp3`, an unlicensed recording used only for the
+> client preview. Change `MUSIC_SRC` in `music.js` to a licensed track or one of the original pieces (`audio/option-1.mp3`,
+> `audio/celebration-*.mp3`), rebuild, and delete the trial file before pointing apnacatering.co.uk at Vercel.

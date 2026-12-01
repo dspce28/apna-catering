@@ -2,7 +2,7 @@
    interacts start it on their first tap, click or key press instead. The round toggle at the top right of the menu bar
    turns it off or on, and the choice is remembered across pages. Fades in and out, and resumes where it left off. */
 (() => {
-  const MUSIC_SRC = 'audio/option-1.mp3';
+  const MUSIC_SRC = 'audio/tujhe-dekha-trial.mp3';  // TRIAL ONLY, unlicensed: replace before the domain goes live (see README)
   const VOL = 0.3;
   const store = { get(k) { try { return localStorage.getItem('apna-music-' + k); } catch (e) { return null; } }, set(k, v) { try { localStorage.setItem('apna-music-' + k, v); } catch (e) { /* private */ } } };
   const pos = { get() { try { return parseFloat(sessionStorage.getItem('apna-music-t')) || 0; } catch (e) { return 0; } }, set(v) { try { sessionStorage.setItem('apna-music-t', v); } catch (e) { /* private */ } } };
@@ -24,10 +24,11 @@
   const start = () => ensure().play().then(() => { playing = true; fade(VOL, reduce ? 200 : 1800); show(true); return true; }).catch(() => false);
   const stop = () => { playing = false; show(false); if (audio) fade(0, 500, () => audio.pause()); };
   const wanted = () => store.get('off') !== '1';
+  window.apnaMusic = { start: () => { store.set('off', '0'); return start(); }, off: () => { store.set('off', '1'); stop(); } };
 
   // the first tap / click / key press anywhere starts the music if the browser blocked it on load
   const kick = (e) => {
-    if (playing || !wanted() || (e && e.target && e.target.closest && e.target.closest('.snd'))) return;
+    if (playing || !wanted() || (e && e.target && e.target.closest && e.target.closest('.snd, .ld-quiet'))) return;
     start().then((ok) => { if (ok) ['pointerdown', 'keydown', 'touchend'].forEach((ev) => removeEventListener(ev, kick, true)); });
   };
   const init = () => {

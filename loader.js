@@ -29,17 +29,35 @@
     const t0 = performance.now(), MIN = 1500 * ls, MAX = 3000 * ls;
     let shown = reduce ? 1 : 0, done = false, skip = false;
     const end = () => { hideNav(false); el.classList.add('fade'); setTimeout(() => el.remove(), 700 * ls); };
+    const fly = () => {
+      el.classList.add('fly');
+      const tgt = getTarget(), a = mark.getBoundingClientRect();
+      let b = tgt && tgt.getBoundingClientRect();
+      if (b && targetFn && targetFn.offset) { const o = targetFn.offset(); b = { left: b.left + o.x, top: b.top + o.y, width: b.width, height: b.height }; }
+      if (!b || !b.width || reduce) { end(); return; }
+      const dx = b.left + b.width / 2 - (a.left + a.width / 2), dy = b.top + b.height / 2 - (a.top + a.height / 2), s = b.width / a.width;
+      mark.animate([{ transform: 'none' }, { transform: `translate(${dx}px, ${dy}px) scale(${s})` }],
+        { duration: 750 * ls, easing: 'cubic-bezier(.7,0,.2,1)', fill: 'forwards' }).onfinish = end;
+    };
+    // the loader ends on an entrance: tapping it starts the music (the tap is what lets the browser play sound)
     const finish = () => {
       hideNav(true); el.querySelector('.shine').classList.add('go');
       setTimeout(() => {
-        el.classList.add('fly');
-        const tgt = getTarget(), a = mark.getBoundingClientRect();
-        let b = tgt && tgt.getBoundingClientRect();
-        if (b && targetFn && targetFn.offset) { const o = targetFn.offset(); b = { left: b.left + o.x, top: b.top + o.y, width: b.width, height: b.height }; }
-        if (!b || !b.width || reduce) { end(); return; }
-        const dx = b.left + b.width / 2 - (a.left + a.width / 2), dy = b.top + b.height / 2 - (a.top + a.height / 2), s = b.width / a.width;
-        mark.animate([{ transform: 'none' }, { transform: `translate(${dx}px, ${dy}px) scale(${s})` }],
-          { duration: 750 * ls, easing: 'cubic-bezier(.7,0,.2,1)', fill: 'forwards' }).onfinish = end;
+        pc.textContent = 'Welcome';
+        const box = el.querySelector('.ld-box'), gate = document.createElement('div'); gate.className = 'ld-enter';
+        gate.innerHTML = '<button type="button" class="ld-go">Tap to enter <i>♪ with music</i></button><button type="button" class="ld-quiet">Enter without sound</button>';
+        box.appendChild(gate); el.classList.add('gate');
+        let went = false;
+        const go = (withSound) => {
+          if (went) return; went = true;
+          const m = window.apnaMusic;
+          if (m) { if (withSound) m.start(); else m.off(); }
+          fly();
+        };
+        gate.querySelector('.ld-quiet').addEventListener('click', (e) => { e.stopPropagation(); go(false); });
+        el.addEventListener('click', (e) => { if (!e.target.closest('.ld-quiet')) go(true); });
+        addEventListener('keydown', (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); go(true); } }, { once: true });
+        setTimeout(() => gate.querySelector('.ld-go').focus({ preventScroll: true }), 50);
       }, 420 * ls);
     };
     const tick = (t) => {
