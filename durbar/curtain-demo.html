@@ -1,0 +1,165 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Entrance options — Apna Catering</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600&family=Playfair+Display:ital,wght@0,400;1,400&display=swap" rel="stylesheet">
+<style>
+  html,body{margin:0;height:100%;background:#2a050c;overflow:hidden;font-family:Manrope,system-ui,sans-serif}
+  iframe{position:fixed;inset:0;width:100%;height:100%;border:0}
+  /* ---------- the logo stage ---------- */
+  .stage{position:fixed;inset:0;z-index:50;display:grid;place-items:center;background:radial-gradient(60% 55% at 50% 48%,#4a0b18,#2c050e 62%,#1c030a)}
+  .stage::before{content:"";position:absolute;inset:0;opacity:.06;background:url(img/brocade.webp) center/520px;mix-blend-mode:screen}
+  .stage.gone{opacity:0;pointer-events:none;transition:opacity .45s ease .1s}
+  .logo-wrap{position:relative;display:grid;justify-items:center;gap:22px}
+  .logo{position:relative;width:clamp(130px,16vw,180px);aspect-ratio:1;padding:0;border:0;background:none;cursor:pointer;border-radius:50%}
+  .logo i{position:absolute;inset:0;background:url(img/logo-mark.png) center/contain no-repeat}
+  .logo .dim{filter:grayscale(1) brightness(.32)}
+  .logo .fill{clip-path:inset(100% 0 0 0);animation:fill 1.7s cubic-bezier(.4,0,.2,1) .3s forwards}
+  @keyframes fill{to{clip-path:inset(0 0 0 0)}}
+  .logo::after{content:"";position:absolute;inset:-14%;border-radius:50%;box-shadow:0 0 0 1px rgba(240,210,142,.0);opacity:0}
+  .stage.ready .logo::after{opacity:1;animation:ring 2.2s ease-out infinite}
+  @keyframes ring{0%{box-shadow:0 0 0 0 rgba(240,210,142,.55)}100%{box-shadow:0 0 0 26px rgba(240,210,142,0)}}
+  .stage.ready .logo{animation:breathe 2.2s ease-in-out infinite}
+  @keyframes breathe{50%{transform:scale(1.04)}}
+  .stage.pressed .logo{animation:press .5s cubic-bezier(.2,.8,.2,1) forwards}
+  @keyframes press{40%{transform:scale(.92)}100%{transform:scale(1.25);opacity:0}}
+  .hint{font-size:11px;font-weight:600;letter-spacing:.3em;text-transform:uppercase;color:#e9cf94;opacity:0;transform:translateY(6px);transition:opacity .6s,transform .6s}
+  .stage.ready .hint{opacity:1;transform:none}
+  .stage.pressed .hint{opacity:0}
+  /* ---------- picker ---------- */
+  .pick{position:fixed;left:50%;bottom:20px;z-index:100;translate:-50% 0;display:flex;gap:6px;padding:6px;border-radius:99px;background:rgba(20,3,7,.88);box-shadow:0 0 0 1px rgba(212,168,90,.45),0 14px 30px -10px #000}
+  .pick button{padding:12px 16px;border:0;border-radius:99px;background:none;color:#e9cf94;font:600 11px/1 Manrope,sans-serif;letter-spacing:.14em;text-transform:uppercase;cursor:pointer;white-space:nowrap}
+  .pick button[aria-pressed=true]{background:#d4a85a;color:#2a050c}
+  .pick .rp{color:#f6ead2}
+  @media (max-width:560px){.pick button{padding:11px 10px;letter-spacing:.06em}}
+  /* ---------- curtains ---------- */
+  .cur{position:fixed;inset:0;z-index:40;pointer-events:none;overflow:hidden}
+  .line{position:absolute;left:50%;bottom:0;width:2px;height:100%;margin-left:-1px;transform-origin:50% 100%;transform:scaleY(0);
+    background:linear-gradient(to top,rgba(255,230,170,0),#fff1c8 30%,#f0d28e 70%,rgba(240,210,142,0));box-shadow:0 0 14px 3px rgba(255,214,150,.55)}
+  .cur.go .line{animation:linedraw .7s cubic-bezier(.6,0,.3,1) forwards}
+  @keyframes linedraw{to{transform:scaleY(1)}}
+  /* A: velvet drapes */
+  .drape{position:absolute;top:-2%;bottom:-2%;width:51%;background:
+      linear-gradient(90deg,rgba(0,0,0,.35),transparent 18%,rgba(255,255,255,.05) 30%,transparent 42%,rgba(0,0,0,.28) 55%,transparent 70%,rgba(255,255,255,.06) 82%,rgba(0,0,0,.3)) 0 0/16% 100%,
+      linear-gradient(180deg,#5e0f20,#3d0814 60%,#2a050c);transition:transform 1.5s cubic-bezier(.7,0,.2,1),border-radius 1.5s cubic-bezier(.7,0,.2,1)}
+  .drape.l{left:0;border-right:6px solid #c9a24f;box-shadow:inset -10px 0 18px -8px rgba(0,0,0,.6);transform-origin:0 0}
+  .drape.r{right:0;border-left:6px solid #c9a24f;box-shadow:inset 10px 0 18px -8px rgba(0,0,0,.6);transform-origin:100% 0}
+  .drape::after{content:"";position:absolute;left:0;right:0;bottom:0;height:22px;background:radial-gradient(circle at 50% 0,#d9b45e 0 5px,transparent 6px) 0 4px/22px 22px repeat-x,linear-gradient(#b8873a,#7a5420);opacity:.95}
+  .cur.open .drape.l{transform:translateX(-92%) skewX(-3deg);border-bottom-right-radius:100% 40%}
+  .cur.open .drape.r{transform:translateX(92%) skewX(3deg);border-bottom-left-radius:100% 40%}
+  .valance{position:absolute;left:-2%;right:-2%;top:0;height:9vh;background:radial-gradient(ellipse at 50% 0,transparent 62%,#4a0b18 63%) 0 100%/14% 60% repeat-x,linear-gradient(#5e0f20,#4a0b18);border-bottom:3px solid #c9a24f;transition:transform 1.2s cubic-bezier(.7,0,.2,1) .5s}
+  .cur.open .valance{transform:translateY(-120%)}
+  /* B: jharokha bloom */
+  .cur.b svg{position:absolute;inset:0;width:100%;height:100%}
+  /* C: marigold ladis */
+  .ladi{position:absolute;top:-4%;height:108%;width:3.4vw;min-width:16px;transform-origin:50% 0;
+    background:radial-gradient(circle at 50% 50%,#ffcf4d 0 30%,#f08a1c 46%,#c85a0a 62%,transparent 64%) 0 0/100% 2.2vw;
+    filter:drop-shadow(0 6px 6px rgba(0,0,0,.35));transition:transform 1.6s cubic-bezier(.6,0,.25,1),opacity 1.2s ease .5s}
+  .ladi:nth-child(3n){background-image:radial-gradient(circle at 50% 50%,#ffe48a 0 30%,#f5b12a 46%,#c8800a 62%,transparent 64%)}
+  .ladi:nth-child(5n){background-image:radial-gradient(circle at 50% 50%,#ff9cae 0 30%,#d93a5c 46%,#9a1630 62%,transparent 64%)}
+  .cur.c .bg{position:absolute;inset:0;background:radial-gradient(60% 55% at 50% 48%,#4a0b18,#2c050e 62%,#1c030a);transition:opacity .9s ease .35s}
+  .cur.c.open .bg{opacity:0}
+  .petal{position:absolute;top:-6%;width:22px;height:22px;background:url(img/petals.webp) 0 0/1200% 100% no-repeat}
+</style>
+<script>try { sessionStorage.setItem('apna-ld', '1'); } catch (e) {}</script>
+</head>
+<body>
+<iframe src="index.html" title="Website behind the entrance"></iframe>
+<div class="stage" id="stage">
+  <div class="logo-wrap">
+    <button type="button" class="logo" aria-label="Enter the website"><i class="dim"></i><i class="fill"></i></button>
+    <p class="hint">Click on the logo to enter</p>
+  </div>
+</div>
+<div class="pick" role="group" aria-label="Choose an entrance">
+  <button type="button" data-v="a" aria-pressed="true">A · Velvet</button>
+  <button type="button" data-v="b" aria-pressed="false">B · Jharokha</button>
+  <button type="button" data-v="c" aria-pressed="false">C · Marigold</button>
+  <button type="button" class="rp">↻ Replay</button>
+</div>
+<script>
+(() => {
+  // the site behind must not run its own intro or music
+  try { sessionStorage.setItem('apna-ld', '1'); } catch (e) {}
+  const stage = document.getElementById('stage'), music = new Audio('audio/tujhe-dekha-trial.mp3'); music.loop = true;
+  let variant = 'a', cur = null;
+  const W = () => innerWidth, H = () => innerHeight;
+
+  const build = {
+    a() { const c = mk('a'); c.innerHTML = '<div class="drape l"></div><div class="drape r"></div><div class="valance"></div><i class="line"></i>'; return c; },
+    b() {
+      const c = mk('b');
+      // a wine screen with a jharokha-shaped window cut out of it; the window starts as a sliver and blooms
+      c.innerHTML = `<svg viewBox="0 0 100 100" preserveAspectRatio="none"><defs><mask id="m"><rect width="100" height="100" fill="#fff"/>
+        <g class="win" transform="translate(50 100) scale(0.01 0)"><path d="M-50 0 V-62 Q-50 -90 0 -100 Q50 -90 50 -62 V0 Z" fill="#000"/></g></mask>
+        <radialGradient id="w" cx="50%" cy="48%" r="70%"><stop offset="0" stop-color="#4a0b18"/><stop offset=".62" stop-color="#2c050e"/><stop offset="1" stop-color="#1c030a"/></radialGradient></defs>
+        <rect width="100" height="100" fill="url(#w)" mask="url(#m)"/>
+        <g class="win" transform="translate(50 100) scale(0.01 0)"><path d="M-50 0 V-62 Q-50 -90 0 -100 Q50 -90 50 -62 V0" fill="none" stroke="#f0d28e" stroke-width="0.6" vector-effect="non-scaling-stroke" style="filter:drop-shadow(0 0 3px #ffd98a)"/></g></svg>`;
+      return c;
+    },
+    c() {
+      const c = mk('c'); c.innerHTML = '<div class="bg"></div>';
+      const n = Math.round(W() / Math.max(16, W() * 0.034)) + 2;
+      for (let i = 0; i < n; i++) { const l = document.createElement('i'); l.className = 'ladi'; l.style.left = (i / (n - 1)) * 100 - 1.7 + '%'; l.style.backgroundPositionY = (Math.random() * 30) + 'px'; l.dataset.k = (i / (n - 1)) * 2 - 1; c.appendChild(l); }
+      return c;
+    },
+  };
+  function mk(v) { const c = document.createElement('div'); c.className = 'cur ' + v; document.body.appendChild(c); return c; }
+
+  const run = {
+    a(c) { requestAnimationFrame(() => c.classList.add('go')); setTimeout(() => { c.querySelector('.line').style.opacity = 0; c.classList.add('open'); }, 750); setTimeout(() => c.remove(), 2500); },
+    b(c) {
+      const wins = c.querySelectorAll('.win'), t0 = performance.now(), aspect = W() / H();
+      const ease = (t) => (t < .5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2);
+      const frame = (t) => {
+        const e = (t - t0) / 1000;
+        let sx, sy;
+        if (e < .7) { sx = 0.012; sy = ease(e / .7); }                         // the sliver rises from the floor
+        else { const k = ease(Math.min(1, (e - .7) / 1.3)); sx = 0.012 + k * 2.6; sy = 1 + k * 1.1; } // then blooms into the arch
+        wins.forEach((w) => w.setAttribute('transform', `translate(50 100) scale(${sx} ${sy})`));
+        if (e < 2.05) requestAnimationFrame(frame); else c.remove();
+      };
+      requestAnimationFrame(frame);
+    },
+    c(c) {
+      const ls = [...c.querySelectorAll('.ladi')];
+      setTimeout(() => {
+        c.classList.add('open');
+        ls.forEach((l) => { const k = +l.dataset.k, d = Math.abs(k); l.style.transitionDelay = (0.25 - d * 0.25).toFixed(2) + 's,' + (0.5 + d * 0.2).toFixed(2) + 's';
+          l.style.transform = `translateX(${k * 70}vw) rotate(${-k * 14}deg)`; l.style.opacity = 0; });
+        for (let i = 0; i < 26; i++) setTimeout(() => {
+          const p = document.createElement('i'); p.className = 'petal'; p.style.left = Math.random() * 100 + '%'; p.style.backgroundPosition = ((Math.random() * 12 | 0) / 11 * 100) + '% 0'; document.body.appendChild(p);
+          p.animate([{ transform: 'translateY(0) rotate(0)', opacity: 1 }, { transform: `translate(${(Math.random() - .5) * 140}px, ${H() + 80}px) rotate(${Math.random() * 540}deg)`, opacity: .9 }],
+            { duration: 2200 + Math.random() * 1200, easing: 'cubic-bezier(.3,.5,.4,1)', fill: 'forwards' }).onfinish = () => p.remove(); }, i * 45);
+      }, 150);
+      setTimeout(() => c.remove(), 2600);
+    },
+  };
+
+  const enter = () => {
+    if (!stage.classList.contains('ready')) return;
+    music.currentTime = 0; music.volume = 0.3; music.play().catch(() => {});
+    if (cur) cur.remove(); cur = build[variant]();
+    stage.classList.add('pressed'); setTimeout(() => stage.classList.add('gone'), 250);
+    setTimeout(() => run[variant](cur), 450);
+  };
+  const reset = () => {
+    music.pause(); if (cur) cur.remove(); cur = null;
+    stage.classList.remove('ready', 'pressed', 'gone');
+    const f = stage.querySelector('.fill'); f.style.animation = 'none'; void f.offsetWidth; f.style.animation = '';
+    setTimeout(() => stage.classList.add('ready'), 2100);
+  };
+  stage.querySelector('.logo').addEventListener('click', enter);
+  document.querySelectorAll('.pick [data-v]').forEach((b) => b.addEventListener('click', () => {
+    variant = b.dataset.v; document.querySelectorAll('.pick [data-v]').forEach((x) => x.setAttribute('aria-pressed', x === b)); reset();
+  }));
+  document.querySelector('.pick .rp').addEventListener('click', reset);
+  setTimeout(() => stage.classList.add('ready'), 2100);
+})();
+</script>
+</body>
+</html>
