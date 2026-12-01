@@ -116,6 +116,7 @@ def nav(active):
     return f'''<header class="nav">
   <a href="index.html" class="brand" aria-label="Apna Catering, home"><img src="img/logo-256.png" srcset="img/logo-256.png 1x, img/logo-512.png 2x, img/logo-mark.png 3x" alt="" width="52" height="52"><span>Apna<small>Catering · Est. 1995</small></span></a>
   <nav class="nav-links" aria-label="Main">{links}</nav>
+  <button type="button" class="snd" aria-pressed="false" aria-label="Turn music on"><span class="snd-bars" aria-hidden="true"><i></i><i></i><i></i><i></i></span></button>
   <a href="contact.html" class="btn">Get a quote</a>
   <button class="burger" aria-label="Menu" aria-expanded="false"><span></span><span></span></button>
 </header>
