@@ -25,9 +25,9 @@ input[type=color]{width:30px;height:28px;padding:0;border:1px solid var(--line);
 .main{display:grid;grid-template-columns:1fr 240px;min-height:0}
 .stagewrap{overflow:auto;position:relative;background:#120C0F;touch-action:none}
 .stage{transform-origin:0 0;padding:24px;width:max-content}
-.sheet{position:relative;width:318mm;height:154mm;background-size:330mm 160mm;background-position:0 0;box-shadow:0 6px 30px rgba(0,0,0,.5);margin-bottom:28px}
+.sheet{position:relative;width:318mm;height:154mm;background-size:cover;background-position:0 0;box-shadow:0 6px 30px rgba(0,0,0,.5);margin-bottom:28px}
 .sheetname{font:600 11px var(--ui);letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin:0 0 26px}
-.panel{position:absolute;top:0;height:154mm;overflow:hidden}
+.panel{position:absolute;top:0;height:100%;overflow:hidden}
 .panel .plabel{display:none}
 .el{position:absolute;transform-origin:50% 50%}
 .el.svgel{pointer-events:none}
@@ -137,6 +137,8 @@ body.print .sheet{box-shadow:none;margin:0;break-after:page}
 'use strict';
 const MM = 96 / 25.4;
 let S = JSON.parse(document.getElementById('state').textContent);
+const SW = (S.size || [318, 154])[0], SH = (S.size || [318, 154])[1];
+{ const ps = document.createElement('style'); ps.textContent = `@page{size:${SW}mm ${SH}mm;margin:0}`; document.head.appendChild(ps); }
 const $ = (id) => document.getElementById(id);
 const stage = $('stage'), wrap = $('wrap'), statusEl = $('status');
 const printMode = location.hash === '#print';
@@ -182,10 +184,10 @@ function elNode(e) {
 function render() {
   stage.innerHTML = '';
   for (const sh of S.sheets) {
-    const name = document.createElement('p'); name.className = 'sheetname'; name.textContent = sh.name + ' sheet · 318 × 154 mm with bleed';
+    const name = document.createElement('p'); name.className = 'sheetname'; name.textContent = sh.name + ` sheet · ${SW} × ${SH} mm with bleed`;
     stage.appendChild(name);
     const sd = document.createElement('div');
-    sd.className = 'sheet'; sd.dataset.sheet = sh.id;
+    sd.className = 'sheet'; sd.dataset.sheet = sh.id; sd.style.width = SW + 'mm'; sd.style.height = SH + 'mm';
     sd.style.backgroundImage = `url(${sh.bg})`;
     for (const pn of sh.panels) {
       const pd = document.createElement('div');
@@ -399,7 +401,7 @@ function applyHist(from, to) { if (!from.length) return; to.push(JSON.stringify(
 $('undo').onclick = () => applyHist(undo, redo);
 $('redo').onclick = () => applyHist(redo, undo);
 function setZoom(z) { zoom = Math.max(0.2, Math.min(4, z)); stage.style.transform = `scale(${zoom})`; }
-function fit() { const avail = wrap.clientWidth - 20; setZoom(avail / (318 * MM + 48)); }
+function fit() { const avail = wrap.clientWidth - 20; setZoom(avail / (SW * MM + 48)); }
 $('zin').onclick = () => setZoom(zoom * 1.2);
 $('zout').onclick = () => setZoom(zoom / 1.2);
 $('zfit').onclick = fit;
