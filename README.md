@@ -27,11 +27,11 @@ AI image prompts: `docs/ai-image-prompts.md`.
 1. **Enquiry records (Web3Forms):** go to web3forms.com, enter the inbox that should receive enquiries, copy the access key from the email,
    put it in `FORM_KEY` at the top of `build.py`, run `python3 build.py`, commit. The contact form then shows "Send enquiry", and every
    enquiry (including ones sent on to WhatsApp) is emailed to that inbox. With `FORM_KEY` empty the form works as before (WhatsApp / email app).
-2. **Domain (IONOS):** `apnacatering.co.uk` and `www` are already added to the Vercel project. In IONOS → Domains & SSL → DNS:
-   - `A` record for `@` → `216.198.79.1` (remove the old `A` record `217.160.0.232`; also remove any `AAAA` record for `@`)
-   - `CNAME` for `www` → `92a3dc17f45ecf46.vercel-dns-017.com`
-   - **Do not touch the MX records** (`mx00/mx01.ionos.co.uk`): they carry the email.
-   Vercel issues the SSL certificate automatically once the records resolve (minutes to a few hours).
+2. **Hosting (IONOS webspace, the client's own account):** upload the *contents* of `durbar/` (not the folder itself) to the
+   webspace root by SFTP or IONOS's File Manager, including the hidden `.htaccess` (HTTPS, `www` -> bare domain, clean URLs like
+   `/about`, image caching). `vercel.json` is not needed there. In IONOS -> Domains & SSL, point `apnacatering.co.uk` and `www` at
+   that webspace and turn on its SSL certificate. **Do not touch the MX records** (`mx00/mx01.ionos.co.uk`): they carry the email.
+   Once it is live, remove `apnacatering.co.uk` from the Vercel project `apna-catering-durbar` and pause both Vercel projects.
 3. **Background music:** the main site uses an original track (`audio/option-1.mp3`). The preview project `apna-catering-polish`
    plays an unlicensed trial recording (`polish/audio/trial-preview-only.mp3`) for client approval only. Never copy it into `durbar/`,
    and pause or delete the `apna-catering-polish` project before launch.
